@@ -4,19 +4,11 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V3 · 平衡乘法树并按列压缩大电路的部分积
+## V3 · 统一单例综合、网表验证和批量评测入口
 
-接入 FA/HA 单元映射，按基线面积筛选最大的 100 例进行消融。
+固定工具链和 10,001 个输入文件的摘要，支持有约束及无约束映射。
 
 [源码与使用说明](engine/README.md)
-
-在仓库根目录开始构建。
-
-```bash
-cd engine
-tar -xzf vendor/yosys-0.52.tar.gz
-make bootstrap JOBS=4
-```
 
 ## 版本记录
 

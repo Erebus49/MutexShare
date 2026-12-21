@@ -1,7 +1,0 @@
-priority,metric,value,lower,upper
-tns,absolute,31.841034,27.048012,36.944569
-tns,vs_original,4.807451,3.733857,5.986689
-tns,vs_both,1.392732,0.904001,1.951921
-area,absolute,27.190062,23.24651,31.001232
-area,vs_original,1.822992,0.801248,3.040238
-area,vs_both,1.213284,0.363204,2.280809

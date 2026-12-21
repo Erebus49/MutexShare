@@ -1,3 +1,0 @@
-file,method,variables,clauses,outputs,status
-candidate.v,Yosys SAT,5772,16130,,PASS
-net.v,Yosys SAT,11940,32026,,PASS

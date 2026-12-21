@@ -1,4 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-source "$(dirname "$0")/env.sh"
-exec "$MS_ROOT/local/bin/yosys" -m "$MS_ROOT/build/mutex_share.so" "$@"

@@ -1,5 +1,0 @@
-case,mode,area,tns,worst_slack
-case_0872,base,372253.9223,-489.59903,-5.182229
-case_0872,pack_heap_tree_guard,196043.0355,-262.693909,-2.899195
-case_0872,pack_heap_tree_native,61189.6805,-1397.751831,-26.693321
-case_0872,pack_heap_tree_partial,97345.4911,-623.463562,-13.7205
