@@ -1,0 +1,10 @@
+mode,n,area_pct,tns_pct,worse_tns,failed_screen
+pack_native,50,50.523168,3.483497,9,9
+pack_partial,50,38.982543,16.345609,6,8
+pack_booth_native,50,60.468924,16.597593,0,4
+pack_tree_native,50,48.593266,12.820067,9,9
+pack_tree_partial,50,37.040785,26.747526,3,7
+pack_tree_guard,50,6.111655,28.342894,3,3
+pack_heap_tree_guard,50,41.902841,44.706863,0,0
+pack_heap_tree_native,50,68.536502,18.371066,7,7
+pack_heap_tree_partial,50,60.171902,34.540998,5,7

@@ -47,6 +47,10 @@ def simulate(name,lib,force,extra=(),direct=False,selected=False):
     metadata=STORE/name/('direct_verified.json' if direct else 'verified.json')
     if selected:
         metadata = STORE / name / 'selected_verified.json'
+    return compare_files(name,lib,force,paths,metadata)
+
+
+def compare_files(name,lib,force,paths,metadata,timeout=180):
     gold=CASES/name/'tc.v'
     inputs={'gold':gold,**paths}
     contents={n:p.read_text() for n,p in inputs.items()}
@@ -79,7 +83,7 @@ def simulate(name,lib,force,extra=(),direct=False,selected=False):
         tb+=['end $display("PASS"); end endmodule']
         (wd/'test.v').write_text('\n'.join(dut+tb))
         for cmd in [['iverilog','-g2012','-s','tb','-o','sim','test.v',str(lib)],['vvp','sim']]:
-            p=subprocess.run(cmd,cwd=wd,text=True,capture_output=True,timeout=180)
+            p=subprocess.run(cmd,cwd=wd,text=True,capture_output=True,timeout=timeout)
             if p.returncode or 'warning' in p.stderr.lower():raise RuntimeError((name,p.stderr[-1100:],p.stdout[-1100:]))
         assert p.stdout.strip()=='PASS'
     result=dict(case=name,vectors=len(stimuli),variants=','.join(paths),simulation='PASS',hash=digest)

@@ -59,7 +59,11 @@ help:
       'make v2-test    - run SAT and solver regression tests' \
       'make v2-demo CASE=0226 V2_PREFER=tns - run all candidates and MIP' \
       'make v2-study   - regenerate the two fixed cohorts and verify outputs' \
-      'make v2-report  - recompute summary CSVs from the saved measurements'
+      'make v2-report  - recompute summary CSVs from the saved measurements' \
+      'make large-test - check V3 columns and library functions' \
+      'make large-demo LARGE_CASE=0872 LARGE_POLICY=balanced - implement a large design' \
+      'make large-report - recompute V3 results from measured rows' \
+      'make large-study - rerun the size-ranked study in a fresh build'
 
 .PHONY: v2-test v2-demo v2-study v2-report
 V2_PREFER ?= tns
@@ -80,3 +84,26 @@ v2-study: plugin
 
 v2-report:
 	source ./env.sh && python3 tools/v2_report.py --from-csv
+
+LARGE_POLICY ?= balanced
+LARGE_CASE ?= 0872
+
+.PHONY: large-plugin large-demo large-test large-report large-study
+large-plugin: plugin build/large_arith.so
+
+build/large_arith.so: src/large_arith.cc src/product_tree.inc src/column_heap.inc tools/build-large.sh local/bin/yosys-config
+	tools/build-large.sh
+
+large-demo: large-plugin
+	@set -e; source ./env.sh; d=$$(mktemp -d "$$MS_ROOT/build/large-demo.XXXXXXXX"); \
+	python3 tools/large_choose.py "$(LARGE_CASE)" "$$d/result" --policy "$(LARGE_POLICY)" -j $(JOBS)
+
+large-test: large-plugin
+	@set -e; source ./env.sh; python3 tests/large_formal.py -j $(JOBS); python3 tests/large_cells.py
+
+large-report:
+	python3 tools/large_report.py --from-csv
+	python3 tools/large_ablation.py --from-csv
+
+large-study: large-plugin
+	JOBS=$(JOBS) tools/large_study.sh

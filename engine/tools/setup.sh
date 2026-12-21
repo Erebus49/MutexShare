@@ -44,4 +44,11 @@ test "$cxx_rev" = 4bf61f08697b110d9e3991864650a405b3dd515d
 if [[ ! -e deps/usr/x86_64-linux-gnu ]]; then ln -s lib/x86_64-linux-gnu deps/usr/x86_64-linux-gnu; fi
 pc=deps/usr/lib/x86_64-linux-gnu/pkgconfig/tcl.pc
 if [[ ! -e "$pc" ]]; then ln -s tcl8.6.pc "$pc"; fi
+# If the locked Tcl binary needs newer glibc, use the local Tcl 8.6 ABI.
+tcl=deps/usr/lib/x86_64-linux-gnu/libtcl8.6.so
+if [[ -f /usr/lib/x86_64-linux-gnu/libtcl8.6.so && ! -L "$tcl" ]] &&
+   ldd "$tcl" 2>&1 | grep 'GLIBC_.*not found' >/dev/null; then
+    mv "$tcl" "$tcl.locked"
+    ln -s /usr/lib/x86_64-linux-gnu/libtcl8.6.so "$tcl"
+fi
 echo "Sources and dependencies ready in $PWD"
