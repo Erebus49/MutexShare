@@ -1,0 +1,31 @@
+# MutexShare
+
+在 Yosys 0.52 的 RTLIL 上优化多扇出算术表达式和选择逻辑。一个算术结果可能被多个选择器使用，只有覆盖了所有使用点，删除原运算才能节省面积。MutexShare 用最大权闭包联合选择共享资源，再将备选方案综合、映射到标准单元，依据实际面积和时序选择输出网表。
+
+[华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+## V1 · 用最大权闭包联合规划多扇出算术共享
+
+在 RTLIL 中识别互斥条件，加入共享、控制重排、SAT 检查与小规模映射评测。
+
+[源码与使用说明](engine/README.md)
+
+在仓库根目录开始构建。
+
+```bash
+cd engine
+tar -xzf vendor/yosys-0.52.tar.gz
+make bootstrap JOBS=4
+```
+
+## 版本记录
+
+| 标签 | 主要工作 | 资料 |
+|---|---|---|
+| [v1](https://github.com/Erebus49/MutexShare/tree/v1) | 用最大权闭包联合规划多扇出算术共享 | [源码](https://github.com/Erebus49/MutexShare/tree/v1/engine) |
+
+历史由交付归档重建。各提交的作者时间和提交时间均取相应归档的文件修改时间，精确到秒。早期版本将相同的上游代码归并为一个源码包，并移除了文档中的本机绝对路径。
+
+## 许可
+
+本项目原创代码采用 [MIT](LICENSE) 许可。随附的 [Yosys](engine/vendor/Yosys-COPYING)、[cxxopts](engine/vendor/cxxopts-LICENSE) 及其所含第三方文件保留各自许可。公开题库和工艺库由构建流程单独获取。

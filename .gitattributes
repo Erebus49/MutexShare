@@ -1,0 +1,5 @@
+# Preserve the original bytes in SHA256SUMS, including CSV line endings.
+* -text
+*.gz binary
+*.xlsx binary
+*.pdf binary

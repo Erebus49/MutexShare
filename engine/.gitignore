@@ -1,0 +1,9 @@
+/yosys/
+/cases/
+/local/
+/deps/
+/build/
+/logs/
+__pycache__/
+*.pyc
+/artifacts/
