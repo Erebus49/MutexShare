@@ -5,6 +5,7 @@
 #include "kernel/sigtools.h"
 #include "closure.h"
 #include <algorithm>
+#include <fstream>
 #include <map>
 #include <set>
 #include <tuple>
@@ -20,6 +21,8 @@ using Weight = ms::Closure::Weight;
 using Path = std::vector<std::pair<Cell*,int>>;
 struct Options {
     bool guard_only = false, local = false;
+    bool tap=false, partial=false, timed=false;
+    std::string profile;
     std::vector<IdString> late;
 };
 struct Region {
@@ -345,11 +348,18 @@ struct Worker {
         m->connect(y,result);
         ++rewritten;
     }
+    #include "scheduling.inc"
     void run() {
         index();
         partition();
-        Weight estimate=plan();
-        for (auto &r : regions) transform(r);
+        if (opt.tap || opt.timed) profile();
+        if (opt.tap) return;
+        Weight estimate=opt.timed ? 0 : plan();
+        if (opt.partial) partial_reduce();
+        for (auto &r : regions) {
+            if (opt.timed) schedule(r); else transform(r);
+        }
+        if (opt.partial) log("Partial reduction: %d pre-selection operators.\n",partial_ops);
         log("mutex_share %s: regions=%d rewritten=%d moved=%d cross=%d groups=%d late=%d proxy=%lld\n",
             log_id(m),GetSize(regions),rewritten,GetSize(moved),multi,shared,blocked,(long long)estimate);
     }
@@ -358,12 +368,15 @@ struct Worker {
 struct MutexSharePass : public Pass {
     MutexSharePass() : Pass("mutex_share","coordinate mutually exclusive sharing across mux trees") {}
     void help() override {
-        log("\n    mutex_share [-private | -guard] [-late wire]... [selection]\n\n");
+        log("\n    mutex_share [-private | -guard | -partial | -tap | -timed file] [-late wire]... [selection]\n\n");
         log("Pool arithmetic leaves of $mux and $pmux trees. Run after proc and\n");
         log("opt_clean on whole combinational modules. Run opt_clean afterwards.\n");
         log("Assumes binary data and valid one-hot-or-zero $pmux enables.\n\n");
         log("    -private    Do not move results used in multiple regions.\n");
         log("    -guard      Rebuild only selection logic, with no arithmetic sharing.\n");
+        log("    -partial    Compute inner terms before sharing the final operation.\n");
+        log("    -tap        Add temporary output ports for STA characterization only.\n");
+        log("    -timed file Rebuild guard and data trees with pin arrivals in ps.\n");
         log("    -late wire  Leave muxes driven by this wire in place. Recognizes\n");
         log("                one level of case decode. Repeat for several wires.\n\n");
     }
@@ -372,13 +385,16 @@ struct MutexSharePass : public Pass {
         Options opt;
         size_t i=1;
         for (;i<args.size();++i) {
-            if (args[i]=="-private") opt.local=true;
+            if (args[i]=="-partial") opt.partial=true;
+            else if (args[i]=="-tap") opt.tap=true;
+            else if (args[i]=="-timed" && i+1<args.size()) {opt.timed=true; opt.profile=args[++i];}
+            else if (args[i]=="-private") opt.local=true;
             else if (args[i]=="-guard") opt.guard_only=true;
             else if (args[i]=="-late" && i+1<args.size()) opt.late.push_back(RTLIL::escape_id(args[++i]));
             else break;
         }
         extra_args(args,i,design);
-        if (opt.local && opt.guard_only) log_cmd_error("Use either -private or -guard.\n");
+        if (int(opt.local)+opt.guard_only+opt.tap+opt.timed+opt.partial>1) log_cmd_error("Choose one sharing mode.\n");
         CellTypes types(design);
         auto modules=design->selected_whole_modules_warn();
         for (auto m : modules) {

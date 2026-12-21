@@ -1,0 +1,40 @@
+{
+ "tns": {
+  "case": "case_0226",
+  "priority": "tns",
+  "mode": "mix_tns",
+  "mixed": 1,
+  "status": 7,
+  "slices": 8,
+  "variants": 4,
+  "columns": 77,
+  "rows": 221,
+  "area": 3016.1911,
+  "tns": -0.999686,
+  "worst_slack": -0.316657,
+  "area_est": 3016.1911,
+  "tns_est": -0.999687,
+  "load_s": 0.078733,
+  "solve_s": 0.015689,
+  "modes": "guard,guard,guard,guard,guard,guard,native,native"
+ },
+ "area": {
+  "case": "case_0226",
+  "priority": "area",
+  "mode": "native",
+  "mixed": 0,
+  "status": 7,
+  "slices": 8,
+  "variants": 4,
+  "columns": 77,
+  "rows": 221,
+  "area": 1098.6313,
+  "tns": -3.066302,
+  "worst_slack": -0.649555,
+  "area_est": 1098.6313,
+  "tns_est": -3.066302,
+  "load_s": 0.078733,
+  "solve_s": 0.054285,
+  "modes": "native,native,native,native,native,native,native,native"
+ }
+}

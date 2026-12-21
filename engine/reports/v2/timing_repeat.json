@@ -1,0 +1,15 @@
+{
+  "case": "case_0226",
+  "priority": "tns",
+  "chosen": "mix_tns",
+  "area_gain_pct": 2.8567110036275767,
+  "tns_gain_pct": 75.98077858734631,
+  "profile_map_sta_s": 1.7438053769874386,
+  "selection_with_io_sta_s": 0.2911558839841746,
+  "solver_s": 0.016263,
+  "evaluation_s": 2.035080574976746,
+  "with_verification_s": 3.574482858995907,
+  "vectors": 116,
+  "formal": true,
+  "workers": 4
+}

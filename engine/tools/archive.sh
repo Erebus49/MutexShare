@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory(dir='build') as t:
     out.mkdir()
     for name in ['src','tests','tools','reports','lock']:
         shutil.copytree(name,out/name,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    for name in ['Makefile','README.md','env.sh','yosys-ms','.gitignore']:
+    for name in ['Makefile','README.md','V2.md','env.sh','yosys-ms','.gitignore']:
         shutil.copy2(name,out/name)
     for repo in ['yosys','yosys/libs/cxxopts']:
         target=out/repo
@@ -24,6 +24,6 @@ with tempfile.TemporaryDirectory(dir='build') as t:
         (target/'.gitcommit').write_bytes(subprocess.check_output(['git','-C',repo,'rev-parse','HEAD']))
     assert (out/'yosys/COPYING').exists() and (out/'yosys/libs/cxxopts/LICENSE').exists()
     assert (out/'yosys/libs/cxxopts/include/cxxopts.hpp').exists()
-    with tarfile.open('artifacts/yosys-mutex-v0.52-src.tar.gz','w:gz') as tf: tf.add(out,arcname=out.name)
+    with tarfile.open('artifacts/yosys-mutex-v0.52-v2-src.tar.gz','w:gz') as tf: tf.add(out,arcname=out.name)
 PY
-(cd artifacts && sha256sum yosys-mutex-v0.52-src.tar.gz > SHA256SUMS)
+(cd artifacts && sha256sum *-src.tar.gz > SHA256SUMS)

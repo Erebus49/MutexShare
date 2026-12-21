@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V1 · 用最大权闭包联合规划多扇出算术共享
+## V2 · 按到达时间重排选择树并用 HiGHS 组合各输出
 
-在 RTLIL 中识别互斥条件，加入共享、控制重排、SAT 检查与小规模映射评测。
+支持部分共享、输出锥绑定与开发集和留出集的独立对照。
 
 [源码与使用说明](engine/README.md)
 
@@ -23,6 +23,7 @@ make bootstrap JOBS=4
 | 标签 | 主要工作 | 资料 |
 |---|---|---|
 | [v1](https://github.com/Erebus49/MutexShare/tree/v1) | 用最大权闭包联合规划多扇出算术共享 | [源码](https://github.com/Erebus49/MutexShare/tree/v1/engine) |
+| [v2](https://github.com/Erebus49/MutexShare/tree/v2) | 按到达时间重排选择树并用 HiGHS 组合各输出 | [源码](https://github.com/Erebus49/MutexShare/tree/v2/engine) |
 
 历史由交付归档重建。各提交的作者时间和提交时间均取相应归档的文件修改时间，精确到秒。早期版本将相同的上游代码归并为一个源码包，并移除了文档中的本机绝对路径。
 

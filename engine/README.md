@@ -2,7 +2,20 @@
 
 这里可以直接编译、改动和测试 Yosys 的原生 C++ 优化。上游源码保存在 `yosys/`，研究代码在 `src/`。使用 `./yosys-ms` 会加载自定义 `mutex_share` 命令，使用 `./local/bin/yosys` 可直接运行相同编译版本的上游基线。加载插件后仍需显式调用 `mutex_share` 才会改写电路。
 
-## 在本机开始
+## 当前版本 V2
+
+[实验说明和复现方法](V2.md)记录了按到达时间重构选择逻辑、部分算术共享和 HiGHS 全局选解。以每个设计的 TNS 绝对值相对降幅取平均，时序优先在 100 例开发集上为 31.84%，在另 50 例留出集上为 26.58%。两组均使用公开 SDC。完整验收目标尚未达到。
+
+```bash
+# 在仓库的 engine 目录运行
+make v2-test
+make v2-demo CASE=0226 V2_PREFER=tns
+make v2-report
+```
+
+下文保留第一版五种候选的使用方法和实验数据。V2 的入口为 `make v2-demo`，支持 `tns`、`area` 和 `strict` 三种策略。仅重算已归档的汇总表可直接使用 `make v2-report`。
+
+## 第一版在本机的使用方法
 
 ```bash
 # 在仓库的 engine 目录运行
@@ -77,6 +90,6 @@ make stats
 
 ## 从源码包重建
 
-在仓库的 `engine` 目录执行 `make bootstrap JOBS=4`。需要 Ubuntu 26.04 amd64、g++、GNU make、Git、Python 3、Bash、dpkg、apt、GNU coreutils 和联网下载公开用例及发行版软件包的条件。使用无空格的路径。`tools/setup.sh` 下载依赖并解包至项目内，`tools/build-yosys.sh` 使用独立构建目录和本地安装前缀，无需系统安装和 sudo。若 Ubuntu 镜像的版本发生变动，可使用原机保留的 `deps/pkgs/`，与 [哈希清单](lock/packages.sha256) 核对。移动目录后需要重新构建，二进制嵌入了本机依赖路径。
+在仓库的 `engine` 目录执行 `make bootstrap JOBS=4`。需要 Ubuntu 26.04 amd64、g++、GNU make、Git、Python 3.11 或更新版本、Bash、dpkg、apt、GNU coreutils 和联网下载公开用例及发行版软件包的条件。使用无空格的路径。`tools/setup.sh` 下载依赖并解包至项目内，`tools/build-yosys.sh` 使用独立构建目录和本地安装前缀，无需系统安装和 sudo。若 Ubuntu 镜像的版本发生变动，可使用原机保留的 `deps/pkgs/`，与 [哈希清单](lock/packages.sha256) 核对。移动目录后需要重新构建，二进制嵌入了本机依赖路径。
 
-`vendor/yosys-0.52.tar.gz` 包含 [Yosys v0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)、[cxxopts](https://github.com/jarro2783/cxxopts/tree/4bf61f08697b110d9e3991864650a405b3dd515d)。上游许可在 `yosys/COPYING` 和 `yosys/libs/cxxopts/LICENSE`。构建使用外部 Ubuntu `yosys-abc 0.52-2`，并采用 OpenSTA 2.0.17、Icarus Verilog 12.0 和 [固定版本的公开用例](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2)。二进制、公开用例与工艺库不随源码包分发。
+`vendor/yosys-0.52.tar.gz` 包含 [Yosys v0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)、[cxxopts](https://github.com/jarro2783/cxxopts/tree/4bf61f08697b110d9e3991864650a405b3dd515d)。上游许可在 `yosys/COPYING` 和 `yosys/libs/cxxopts/LICENSE`。构建使用外部 Ubuntu `yosys-abc 0.52-2`，并采用 OpenSTA 2.0.17、Icarus Verilog 12.0、HiGHS 1.12.0 和 [固定版本的公开用例](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2)。二进制、公开用例与工艺库不随源码包分发。
