@@ -1,0 +1,9 @@
+scope,scenario,policy,n,area_mean_pct,tns_mean_pct,area_median_pct,tns_median_pct,area_total_pct,tns_total_pct,area_better,area_equal,area_worse,tns_better,tns_equal,tns_worse,slack_worse,improved_both,area_over30,tns_over30,both_over30,either_over30,kept_original,negative_slack,guard,native,partial
+all,sdc,raw_pack_heap_tree,5000,22.9470113,14.087369,26.4761099,17.4497924,34.3345002,23.5700858,4526,2,472,4222,2,776,428,4120,1569,1026,483,2112,0,5000,0,0,0
+all,sdc,raw_pack_heap_tree_guard,5000,26.8688908,38.9179425,30.0193391,40.1948949,37.3140893,34.8849681,4714,0,286,4763,0,237,107,4633,2505,3455,1918,4042,0,5000,5000,0,0
+all,sdc,raw_pack_heap_tree_native,5000,45.7294913,18.2402228,44.1061517,24.5870035,60.853011,16.2538801,4902,0,98,4120,0,880,915,4107,3882,1992,1633,4241,0,5000,0,5000,0
+all,sdc,raw_pack_heap_tree_partial,5000,36.8748694,31.5381847,31.2703323,34.4552099,52.0886848,24.2759056,4895,0,105,4427,0,573,610,4410,2807,2861,1715,3953,0,5000,0,0,5000
+all,free,raw_pack_heap_tree,5000,23.3083262,,25.8036074,,36.1454631,,4595,2,403,,,,,,1466,,,,0,,0,0,0
+all,free,raw_pack_heap_tree_guard,5000,26.984995,,29.2031038,,39.1532165,,4741,0,259,,,,,,2316,,,,0,,5000,0,0
+all,free,raw_pack_heap_tree_native,5000,45.6846034,,44.7601833,,61.9689931,,4911,0,89,,,,,,3741,,,,0,,0,5000,0
+all,free,raw_pack_heap_tree_partial,5000,36.7932601,,30.6912542,,53.0871485,,4908,0,92,,,,,,2660,,,,0,,0,0,5000

@@ -1,0 +1,64 @@
+{
+  "cases": 5000,
+  "scenarios": 10000,
+  "maps": 40000,
+  "peak_concurrent": 25,
+  "samples_busy50": 24204,
+  "weighted_mhz": 3014.121288062764,
+  "min_mhz": 2974.0,
+  "max_mhz": 3038.0,
+  "within_1pct": 22804,
+  "within_2pct": 24204,
+  "socket_seconds": [
+    11850.288410902023,
+    11830.832856178284
+  ],
+  "socket_pct": [
+    50.0410781958006,
+    49.9589218041994
+  ],
+  "raw_log_duration_s": 966.1805741786957,
+  "sampling_s": 2,
+  "periodic_policy_checks": 64,
+  "restored": true,
+  "max_check_gap_s": 15.041542530059814,
+  "restoration_delay_s": 39.97283744812012,
+  "summary": [
+    {
+      "scenario": "sdc",
+      "kind": "all",
+      "n": 5000,
+      "area_mean_pct": 36.071758756638715,
+      "tns_mean_pct": 37.453517936033066,
+      "improved": 4729,
+      "kept_original": 271,
+      "worse": 0,
+      "negative_slack": 5000,
+      "select_mean_s": 2.192285255839489,
+      "wall_mean_s": 2.650038385985419,
+      "wall_median_s": 1.032894206698984,
+      "wall_p95_s": 12.264048462733626,
+      "wall_max_s": 29.411005798727274,
+      "over5": 675,
+      "vectors": 2992064
+    },
+    {
+      "scenario": "free",
+      "kind": "all",
+      "n": 5000,
+      "area_mean_pct": 46.43759228718826,
+      "tns_mean_pct": null,
+      "improved": 4928,
+      "kept_original": 72,
+      "worse": 0,
+      "negative_slack": null,
+      "select_mean_s": 1.7210706693416462,
+      "wall_mean_s": 2.086185868072696,
+      "wall_median_s": 0.8079941761679947,
+      "wall_p95_s": 9.318078376352787,
+      "wall_max_s": 25.112140327692032,
+      "over5": 502,
+      "vectors": 2992064
+    }
+  ]
+}
