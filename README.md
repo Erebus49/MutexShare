@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V4 · 归档公开集质量对照和结构消融
+## V5 · 用到达时间约束共享，取消内部原版候选
 
-逐例比较第四路的替换效果，保留形式验证记录和可重算的测量数据。
+四路均产生优化网表。有约束时在帕累托前沿选解，无约束时优先最小面积。
 
 [源码与使用说明](engine/README.md)
 

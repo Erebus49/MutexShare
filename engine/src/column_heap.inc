@@ -88,7 +88,7 @@ struct ColumnHeap {
         }
         columns.swap(next);
     }
-    void finish(const SigSpec &out) {
+    void finish(const SigSpec &out,bool ripple) {
         int height=0;
         for (int i=0;i<width;++i) {
             int rem=correction[i]&1;
@@ -104,7 +104,18 @@ struct ColumnHeap {
             u.append(col.empty()?SigBit(State::S0):col[0]);
             v.append(col.size()<2?SigBit(State::S0):col[1]);
         }
-        m->addAdd(NEW_ID,u,v,out);
+        if (ripple && width<=8) {
+            // Short final adders use a carry chain of real FA/HA cells.
+            SigBit cin=State::S0;
+            for (int i=0;i<width;++i) {
+                if (cin==State::S0 && v[i]==State::S0) {
+                    m->connect(out[i],u[i]); continue;
+                }
+                SigSpec cout=m->addWire(NEW_ID,1);
+                m->addFa(NEW_ID,u[i],v[i],cin,cout,out[i]);
+                cin=cout.as_bit();
+            }
+        } else m->addAdd(NEW_ID,u,v,out);
     }
     // Short products: form only the bit pairs that can reach the output.
     // Interpret each signed top bit as having a negative coefficient.
@@ -159,11 +170,12 @@ struct ColumnProducts : public Pass {
                     else if (compact && w<=limit && std::min(GetSize(p.in_a),GetSize(p.in_b))<=limit/2) {
                         heap.short_product(p);++compacted;
                     } else heap.product(p);
-                heap.finish(y);
+                heap.finish(y,design->scratchpad_get_bool("mutex.ripple",false));
                 m->remove(cell);
                 ++done;
             }
         }
+        design->scratchpad_set_bool("mutex.ripple",false);
         if (compact) log("Direct short products: %d.\n",compacted);
         log("Column-based multiply-accumulates: %d.\n",done);
     }

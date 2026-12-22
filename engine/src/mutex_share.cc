@@ -209,6 +209,7 @@ struct Worker {
             e.width=GetSize(s);
             e.shape={c->type==ID($mul) ? (c->getParam(ID::A_SIGNED).as_bool()?2:1) : 0};
             if (!collect(e,c,false,0) || e.pos.empty()) continue;
+            if (arrival_mode && delay_risk(s,e,users)) {++held;continue;}
             Weight cost=0, extra=0;
             std::vector<std::pair<int,Weight>> positions;
             if (e.mul()) {
@@ -332,7 +333,7 @@ struct Worker {
         std::vector<Sig> terms;
         std::map<Sig,Sig> guards;
         for (auto &entry : r.leaves) {
-            Sig enable=guard(entry.second);
+            Sig enable=arrival_mode && !opt.guard_only ? timed_guard(entry.second).signal : guard(entry.second);
             guards.emplace(entry.first,enable);
             if (!moved.count(entry.first)) terms.push_back(mask(enable,entry.first));
         }
@@ -349,6 +350,7 @@ struct Worker {
         ++rewritten;
     }
     #include "scheduling.inc"
+    #include "arrival.inc"
     void run() {
         index();
         partition();
@@ -405,4 +407,44 @@ struct MutexSharePass : public Pass {
 } MutexSharePass;
 
 #include "demand.inc"
+
+struct ArrivalPass : public Pass {
+    ArrivalPass():Pass("mutex_arrival","delay-budgeted sharing and arrival-ordered selection") {}
+    void help() override {
+        log("    mutex_arrival input-delays.txt | -\n");
+        log("Use primary input arrivals in ps or '-' for the area-only variant.\n");
+    }
+    void execute(std::vector<std::string> args,Design *design) override {
+        if (args.size()!=2) log_cmd_error("Expected input delays or '-'.\n");
+        CellTypes types(design);
+        design->scratchpad_set_bool("mutex.short_products",true);
+        design->scratchpad_set_bool("mutex.wide",true);
+        design->scratchpad_set_bool("mutex.ripple",true);
+        design->scratchpad_set_bool("mutex.soft",false);
+        for (auto mod:design->selected_whole_modules_warn()) {
+            if (mod->get_blackbox_attribute() || mod->has_processes_warn()) continue;
+            Options opt;
+            Worker w(mod,types,opt);
+            w.index();w.partition();w.initialize_arrival(args.at(1));
+            bool products=false;
+            int wide_feeds=0;
+            for (auto c:mod->cells()) {
+                if (c->type==ID($mul)) products=true;
+                if (c->type.in(ID($add),ID($sub)) && GetSize(c->getPort(ID::Y))>=16)
+                    for (auto id:{ID::A,ID::B}) {
+                        auto d=w.driver(w.port(c,id));
+                        if (d && d->type.in(ID($mux),ID($pmux))) ++wide_feeds;
+                    }
+            }
+            bool simple=!w.area_mode && !products && wide_feeds>=4;
+            if (simple) {
+                design->scratchpad_set_bool("mutex.soft",true);
+                opt.guard_only=true;
+            } else w.plan();
+            w.dispatch_arrival(simple);
+            log("Arrival route: pins=%d held=%d pooled=%d aligned=%d rebuilt=%d soft=%d\n",
+                w.measured,w.held,w.pooled_regions,w.term_matches,w.rewritten,int(simple));
+        }
+    }
+} ArrivalPass;
 PRIVATE_NAMESPACE_END

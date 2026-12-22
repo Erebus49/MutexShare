@@ -21,6 +21,11 @@ struct PackCompressors : public Pass {
     }
     void execute(std::vector<std::string> args, Design *design) override {
         extra_args(args,1,design);
+        if (design->scratchpad_get_bool("mutex.soft",false)) {
+            design->scratchpad_set_bool("mutex.soft",false);
+            log("Wide adders after muxes: allow cross-cell mapping.\n");
+            return;
+        }
         IdString fa("\\FAX1"),ha("\\HAX1"),sum("\\YS"),carry("\\YC");
         if (!design->module(fa) || !design->module(ha))
             log_cmd_error("Load gscl45nm full and half adder models first.\n");

@@ -226,9 +226,10 @@ struct DemandBinder {
 struct AdaptivePass : public Pass {
     AdaptivePass():Pass("mutex_adapt","use demand-driven multiplier binding in a redundant sharing slot") {}
     void help() override {
-        log("    mutex_adapt [-demand | -early | -compact | -wide] [selection]\n");
+        log("    mutex_adapt [-demand | -early | -compact | -wide | -hybrid] [selection]\n");
         log("Use after proc and opt_clean, for defined combinational data and valid pmux enables.\n");
         log("Keep the partial route when distinct. Otherwise try mutually exclusive multipliers.\n");
+        log("    -hybrid    Use a direct implementation if no partial or demand plan exists.\n");
         log("    -compact   Try sharing plus direct short products.\n");
         log("    -early     Keep short products ahead of selectors.\n");
         log("    -wide      Test the early policy through 32 bits.\n");
@@ -239,7 +240,8 @@ struct AdaptivePass : public Pass {
         bool force=args.size()>1 && args[1]=="-demand";
         bool wide=args.size()>1 && args[1]=="-wide";
         bool early=wide || (args.size()>1 && args[1]=="-early");
-        bool compact=args.size()>1 && args[1]=="-compact";
+        bool hybrid=args.size()>1 && args[1]=="-hybrid";
+        bool compact=hybrid || (args.size()>1 && args[1]=="-compact");
         extra_args(args,(force||early||compact)?2:1,design);
         design->scratchpad_set_bool("mutex.short_products",false);
         design->scratchpad_set_bool("mutex.wide",wide);
@@ -282,6 +284,15 @@ struct AdaptivePass : public Pass {
                 }
             }
             if (force) continue;
+            if (hybrid && !distinct && !bound) {
+                // In the absence of a real partial plan or a demand merge, retain
+                // the original mux topology. Reassociate products and lower
+                // arithmetic with direct short rows and HA/FA carry chains.
+                design->scratchpad_set_bool("mutex.ripple",true);
+                design->scratchpad_set_bool("mutex.short_products",true);
+                log("Adaptive route: tree\n");
+                continue;
+            }
             if (bound || narrow) {
                 w.moved.clear(); mode.guard_only=true;
             } else {

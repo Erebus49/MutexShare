@@ -1,4 +1,4 @@
-"""Common mapping backend for the reference and three candidate netlists."""
+"""V5 maps four algorithmic alternatives, each with the same technology backend."""
 import json
 import re
 import subprocess
@@ -50,42 +50,45 @@ def flow(mode, d, rtl, lib, sdc):
     else:
         commands = 'strash; dretime; map; cleanup\n'
     (d/'map.abc').write_text(commands)
-    front = ''
-    synth = 'synth -top tc -noabc'
-    if mode != 'base':
-        # Experimental modes are explicit controls, never evaluated in addition
-        # to the four maps by the production entry point.
-        act = {
-            'pack_heap_tree_guard':'mutex_share -guard',
-            'pack_heap_tree_native':'mutex_share',
-            'pack_heap_tree_partial':'mutex_share -partial',
-            'adaptive':'mutex_adapt',
-            'demand_only':'mutex_adapt -demand',
-            'early':'mutex_adapt -early',
-            'compact':'mutex_adapt -compact',
-            'wide':'mutex_adapt -wide',
-            'flex':'mutex_adapt -wide' if sdc else 'mutex_adapt -compact',
-        }[mode]
-        front = act+'; opt_clean; balance_products; '
-        synth += (' -run :fine; opt -fast -full; memory_map; opt -full; column_products; maccmap; '
-                  'opt -full; read_liberty -lib -ignore_miss_func cells.lib; pack_compressors; '
-                  'opt_clean; techmap; opt -fast; check -assert')
+    if mode=='arrival' and sdc:
+        # The public SDC syntax in nanoseconds. OpenSTA reads the same original file.
+        lines=[]
+        for raw in sdc.read_text().splitlines():
+            line=raw.partition('#')[0].strip()
+            if not line.startswith('set_input_delay'):continue
+            m=re.fullmatch(r'set_input_delay\s+([0-9.]+)\s+-clock\s+\w+\s+\[get_ports\s+([\w*]+(?:\[\d+\])?)\]',line)
+            if not m:raise ValueError('Unsupported input delay '+line)
+            lines.append(f'{m[2]} {round(float(m[1])*1000)}')
+        if not lines:raise ValueError('Missing primary input delay')
+        (d/'arrivals.txt').write_text('\n'.join(lines)+'\n')
+    direct='scratchpad -set mutex.short_products 1'
+    act={
+        'arrival': 'mutex_arrival '+('arrivals.txt' if sdc else '-'),
+        'guard': 'mutex_share -guard; '+direct+'; scratchpad -set mutex.wide 1',
+        'native': 'mutex_share; '+direct,
+        'flex': 'mutex_adapt -hybrid; '+direct,
+    }[mode]
+    front=act+'; opt_clean; balance_products; '
+    synth=('synth -top tc -noabc -run :fine; opt -fast -full; memory_map; opt -full; column_products; maccmap; '
+           'opt -full; read_liberty -lib -ignore_miss_func cells.lib; pack_compressors; '
+           'opt_clean; techmap; opt -fast; check -assert')
     abc = 'abc -liberty cells.lib'+(' -constr abc.constr' if sdc else '')+' -script map.abc'
     script = ('read_verilog tc.v; hierarchy -check -top tc; proc; opt_clean; '+front+
               'opt_clean; check -assert; write_verilog -noattr candidate.v; '+synth+'; '+abc+
               '; clean -purge; stat -liberty cells.lib; '
               'write_verilog -noattr -noexpr -simple-lhs -nohex -nodec net.v')
-    if mode == 'base' and sdc:
-        script += '; read_liberty -lib -ignore_miss_func cells.lib; write_json gates.json'
     (d/'run.ys').write_text(script.replace('; ','\n')+'\n')
     log=run([YOSYS,'-Q','-T','-m',PLUGIN,'-m',LARGE,'-s','run.ys'],d)
     (d/'synth.log').write_text(log)
     row = dict(mode=mode, area=area(log))
-    if mode in ('adaptive','early','compact','wide','flex'):
+    short=re.search(r'Direct short products: (\d+)',log)
+    row['short']=int(short[1]) if short else 0
+    if mode=='arrival':
+        event=re.search(r'Arrival route: (.+)',log)[1]
+        row.update({k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',event)})
+        if sdc and not row['pins']:raise ValueError('No matching input pins')
+    if mode=='flex':
         row['route']=re.search(r'Adaptive route: (\w+)',log)[1]
-        short=re.search(r'Direct short products: (\d+)',log)
-        if short:
-            row['short']=int(short[1])
         found=re.search(r'Demand binding: products=(\d+) saved=(\d+) groups=(\d+) multifanout=(\d+) nodes=(\d+)',log)
         if found:
             row.update(dict(zip(('products','saved','groups','multifanout','nodes'),map(int,found.groups()))))

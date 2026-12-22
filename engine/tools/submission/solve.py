@@ -15,7 +15,7 @@ from mapflow import ROOT, flow
 from verify import oracle, pack, check_net
 
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'tests')]
-from large_policy import FINAL, choose, gains
+from large_policy import MODES, choose
 from vectors import Graph, vectors
 
 def select_cores():
@@ -39,10 +39,9 @@ def solve(rtl,lib,sdc,out):
     out.mkdir(parents=True)
     store=out/'work'
     with ThreadPoolExecutor(len(cpus)) as pool:
-        jobs=[pool.submit(flow,m,store/m,rtl,lib,sdc) for m in ('base',)+FINAL]
+        jobs=[pool.submit(flow,m,store/m,rtl,lib,sdc) for m in MODES]
         rows={r['mode']:r for r in (f.result() for f in jobs)}
-    b=rows['base']
-    v3,best=choose(rows,sdc is not None)
+    best,frontier=choose(rows,sdc is not None)
     chosen=best['mode']
     selected=time.monotonic()
     src=store/chosen
@@ -59,15 +58,10 @@ def solve(rtl,lib,sdc,out):
     for f in ['net.v','candidate.v','synth.log','run.ys']+(['sta.log'] if sdc else []):
         shutil.copyfile(src/f,out/f)
     rec=dict(case=case,scenario='sdc' if sdc else 'free',cpus=cpus,
-             chosen=chosen,policy='v4_nonregression',prior_mode=v3['mode'],
-             changed_vs_v3=(chosen!=v3['mode']),
-             area_pct=100*(1-best['area']/b['area']),measurements=rows,
+             chosen=chosen,policy='v5_pareto',frontier=frontier,measurements=rows,
              selection_s=selected-START,with_simulation_s=checked-START,
-             archived_base=False,vectors=len(samples),simulation='PASS',
+             vectors=len(samples),simulation='PASS',
              net_sha256=hashlib.sha256((out/'net.v').read_bytes()).hexdigest())
-    if sdc:
-        rec.update(tns_pct=gains(b,best)[1] if b['tns']<0 else None,
-                   worst_change_ns=best['worst_slack']-b['worst_slack'])
     (out/'decision.json').write_text(json.dumps(rec,indent=2)+'\n')
     return rec
 
