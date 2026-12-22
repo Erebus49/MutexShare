@@ -1,0 +1,27 @@
+read_verilog tc.v
+hierarchy -check -top tc
+proc
+opt_clean
+mutex_share -partial
+opt_clean
+balance_products
+opt_clean
+check -assert
+write_verilog -noattr candidate.v
+synth -top tc -noabc -run :fine
+opt -fast -full
+memory_map
+opt -full
+column_products
+maccmap
+opt -full
+read_liberty -lib -ignore_miss_func cells.lib
+pack_compressors
+opt_clean
+techmap
+opt -fast
+check -assert
+abc -liberty cells.lib -constr abc.constr -script map.abc
+clean -purge
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -simple-lhs -nohex -nodec net.v

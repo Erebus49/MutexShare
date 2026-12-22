@@ -1,0 +1,14 @@
+read_verilog tc.v
+hierarchy -check -top tc
+proc
+opt_clean
+opt_clean
+check -assert
+write_verilog -noattr candidate.v
+synth -top tc -noabc
+abc -liberty cells.lib -constr abc.constr -script map.abc
+clean -purge
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -simple-lhs -nohex -nodec net.v
+read_liberty -lib -ignore_miss_func cells.lib
+write_json gates.json

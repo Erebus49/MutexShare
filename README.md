@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V3 · 将原版独立运行并平衡新旧执行顺序
+## V3 · 发布双场景同核独立对照结果
 
-加入同核交叉顺序计划和独立原版驱动。
+在 10,000 对结果中核对内部基线与独立原版，并分解各阶段用时。
 
 [源码与使用说明](engine/README.md)
 
@@ -18,6 +18,7 @@
 | [v2](https://github.com/Erebus49/MutexShare/tree/v2) | 按到达时间重排选择树并用 HiGHS 组合各输出 | [源码](https://github.com/Erebus49/MutexShare/tree/v2/engine) |
 | [v3-large](https://github.com/Erebus49/MutexShare/tree/v3-large) | 平衡乘法树并按列压缩大电路的部分积 | [源码](https://github.com/Erebus49/MutexShare/tree/v3-large/engine) |
 | [v3-locked](https://github.com/Erebus49/MutexShare/tree/v3-locked) | 归档首轮全量锁频复测与回退分析 | [实验记录](results/v3-locked/README.md) |
+| [v3](https://github.com/Erebus49/MutexShare/tree/v3) | 发布双场景同核独立对照结果 | [实验记录](results/v3-paired/README.md) |
 
 历史由交付归档重建。各提交的作者时间和提交时间均取相应归档的文件修改时间，精确到秒。早期版本将相同的上游代码归并为一个源码包，并移除了文档中的本机绝对路径。
 

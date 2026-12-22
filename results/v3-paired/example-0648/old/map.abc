@@ -1,0 +1,1 @@
+strash; dretime; retime -o -D 600; map -D 600; cleanup; buffer; upsize -D 600; dnsize -D 600; stime -p
