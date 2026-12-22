@@ -1,0 +1,16 @@
+[
+  {
+    "start_utc": 1797938242,
+    "end_utc": 1797938243,
+    "physical_cpu": 56,
+    "observed_cpu": null,
+    "source": "manual /proc snapshot, CPU modulo 256, one-second time resolution"
+  },
+  {
+    "start_utc": 1797938253.143,
+    "end_utc": 1797938253.145,
+    "physical_cpu": 152,
+    "observed_cpu": 408,
+    "source": "manual /proc snapshot, logical CPU"
+  }
+]

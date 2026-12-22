@@ -1,0 +1,30 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+tns -21.448959
+worst slack -1.956495
+max_delay/setup group vclk
+
+                                        Required      Actual
+Endpoint                                   Delay       Delay       Slack
+------------------------------------------------------------------------
+out_2[7] (output)                       0.800000    2.756495   -1.956495 (VIOLATED)
+out_2[6] (output)                       0.800000    2.674895   -1.874894 (VIOLATED)
+out_2[5] (output)                       0.800000    2.562383   -1.762383 (VIOLATED)
+out_2[4] (output)                       0.800000    2.517848   -1.717848 (VIOLATED)
+out_2[3] (output)                       0.800000    2.374934   -1.574935 (VIOLATED)
+out_1[7] (output)                       0.800000    2.269116   -1.469116 (VIOLATED)
+out_1[6] (output)                       0.800000    2.189777   -1.389777 (VIOLATED)
+out_2[2] (output)                       0.800000    2.179167   -1.379166 (VIOLATED)
+out_1[5] (output)                       0.800000    2.155179   -1.355179 (VIOLATED)
+out_1[4] (output)                       0.800000    2.129064   -1.329064 (VIOLATED)
+out_2[1] (output)                       0.800000    2.079823   -1.279823 (VIOLATED)
+out_1[3] (output)                       0.800000    2.000651   -1.200651 (VIOLATED)
+out_1[2] (output)                       0.800000    1.858383   -1.058383 (VIOLATED)
+out_2[0] (output)                       0.800000    1.826206   -1.026206 (VIOLATED)
+out_1[1] (output)                       0.800000    1.555204   -0.755204 (VIOLATED)
+out_1[0] (output)                       0.800000    1.119836   -0.319836 (VIOLATED)
+

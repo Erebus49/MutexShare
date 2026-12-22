@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V5 · 增加分块交叉顺序和 24 组独立评测驱动
+## V5 · 归档 10,000 对独立实测与逐例审计
 
-沿用 V5 优化代码，仅补充外部复测程序和重放说明。
+纳入 20,000 次独立运行、50,000 份映射的记录、工作簿与复算脚本。
 
 [源码与使用说明](engine/README.md)
 
@@ -21,6 +21,7 @@
 | [v3](https://github.com/Erebus49/MutexShare/tree/v3) | 发布双场景同核独立对照结果 | [实验记录](results/v3-paired/README.md) |
 | [v4](https://github.com/Erebus49/MutexShare/tree/v4) | 归档公开集质量对照和结构消融 | [实验记录](results/v4/README.md) |
 | [v5-quality](https://github.com/Erebus49/MutexShare/tree/v5-quality) | 量化取消内部基线的影响和最差裕量变化 | [实验记录](results/v5-quality/README.md) |
+| [v5-paired](https://github.com/Erebus49/MutexShare/tree/v5-paired) | 归档 10,000 对独立实测与逐例审计 | [实验记录](results/v5-paired/README.md) |
 
 历史由交付归档重建。各提交的作者时间和提交时间均取相应归档的文件修改时间，精确到秒。早期版本将相同的上游代码归并为一个源码包，并移除了文档中的本机绝对路径。
 

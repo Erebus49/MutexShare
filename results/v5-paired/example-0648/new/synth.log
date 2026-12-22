@@ -1,0 +1,1073 @@
+
+-- Executing script file `run.ys' --
+
+1. Executing Verilog-2005 frontend: tc.v
+Parsing Verilog input from `tc.v' to AST representation.
+Generating RTLIL representation for module `\tc'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \tc
+
+2.2. Analyzing design hierarchy..
+Top module:  \tc
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 0 unused cells and 46 unused wires.
+<suppressed ~1 debug messages>
+
+5. Executing MUTEX_ADAPT pass.
+Adaptive route: partial
+mutex_share tc: regions=3 rewritten=3 moved=14 cross=5 groups=3 late=0 proxy=0
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 125 unused cells and 128 unused wires.
+<suppressed ~167 debug messages>
+Balanced 0 product trees.
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module tc...
+Found and reported 0 problems.
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\tc'.
+
+10. Executing SYNTH pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \tc
+
+10.1.2. Analyzing design hierarchy..
+Top module:  \tc
+Removed 0 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+<suppressed ~2 debug messages>
+
+10.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+10.5. Executing CHECK pass (checking for obvious problems).
+Checking module tc...
+Found and reported 0 problems.
+
+10.6. Executing OPT pass (performing simple optimizations).
+
+10.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+<suppressed ~114 debug messages>
+Removed a total of 38 cells.
+
+10.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+10.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+10.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 0 unused cells and 38 unused wires.
+<suppressed ~1 debug messages>
+
+10.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+10.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+10.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.6.16. Finished OPT passes. (There is nothing left to do.)
+
+10.7. Executing FSM pass (extract and optimize FSM).
+
+10.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+10.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10.8. Executing OPT pass (performing simple optimizations).
+
+10.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+10.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+10.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.8.9. Finished OPT passes. (There is nothing left to do.)
+
+10.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 8) from port A of cell tc.$auto$mutex_share.cc:265:fold$295 ($add).
+
+10.10. Executing PEEPOPT pass (run peephole optimizers).
+
+10.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tc:
+  creating $macc model for $add$tc.v:238$19 ($add).
+  creating $macc model for $add$tc.v:238$20 ($add).
+  creating $macc model for $add$tc.v:238$21 ($add).
+  creating $macc model for $add$tc.v:238$22 ($add).
+  creating $macc model for $add$tc.v:238$23 ($add).
+  creating $macc model for $add$tc.v:238$24 ($add).
+  creating $macc model for $add$tc.v:238$25 ($add).
+  creating $macc model for $add$tc.v:238$26 ($add).
+  creating $macc model for $add$tc.v:238$27 ($add).
+  creating $macc model for $add$tc.v:238$28 ($add).
+  creating $macc model for $add$tc.v:238$29 ($add).
+  creating $macc model for $add$tc.v:238$30 ($add).
+  creating $macc model for $add$tc.v:238$31 ($add).
+  creating $macc model for $add$tc.v:238$32 ($add).
+  creating $macc model for $add$tc.v:238$33 ($add).
+  creating $macc model for $add$tc.v:239$34 ($add).
+  creating $macc model for $add$tc.v:239$35 ($add).
+  creating $macc model for $add$tc.v:239$38 ($add).
+  creating $macc model for $add$tc.v:239$39 ($add).
+  creating $macc model for $add$tc.v:239$41 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$155 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$157 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$159 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$161 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$163 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$165 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$167 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$169 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$171 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$173 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$175 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$177 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$179 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$181 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$183 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$185 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$187 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$189 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$191 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$193 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$195 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$197 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$199 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$201 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$203 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$205 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$207 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$209 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$211 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$213 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$215 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$217 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$219 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$221 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$223 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$225 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$227 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$229 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$231 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$233 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$235 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$237 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$239 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$241 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$243 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$245 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$247 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$249 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$251 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$253 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$255 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$257 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$259 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$261 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$263 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$265 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$267 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$269 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$271 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$273 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$275 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$277 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$279 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$281 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$283 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$285 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$287 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$289 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$291 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$293 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$295 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$297 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$299 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$301 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$303 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$305 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$307 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$309 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$311 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$313 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$315 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$317 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$319 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$321 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$409 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$607 ($add).
+  creating $macc model for $auto$mutex_share.cc:265:fold$773 ($add).
+  creating $macc model for $auto$mutex_share.cc:325:pool_group$609 ($sub).
+  creating $macc model for $sub$tc.v:239$36 ($sub).
+  creating $macc model for $sub$tc.v:239$37 ($sub).
+  creating $macc model for $sub$tc.v:239$40 ($sub).
+  creating $macc model for $sub$tc.v:239$42 ($sub).
+  creating $macc model for $sub$tc.v:239$43 ($sub).
+  merging $macc model for $sub$tc.v:239$42 into $sub$tc.v:239$43.
+  merging $macc model for $add$tc.v:239$35 into $sub$tc.v:239$43.
+  merging $macc model for $add$tc.v:239$34 into $sub$tc.v:239$43.
+  merging $macc model for $add$tc.v:239$41 into $sub$tc.v:239$43.
+  merging $macc model for $sub$tc.v:239$40 into $sub$tc.v:239$43.
+  merging $macc model for $add$tc.v:239$38 into $sub$tc.v:239$43.
+  merging $macc model for $add$tc.v:239$39 into $sub$tc.v:239$43.
+  merging $macc model for $sub$tc.v:239$37 into $sub$tc.v:239$43.
+  merging $macc model for $sub$tc.v:239$36 into $sub$tc.v:239$43.
+  merging $macc model for $auto$mutex_share.cc:265:fold$607 into $auto$mutex_share.cc:325:pool_group$609.
+  merging $macc model for $auto$mutex_share.cc:265:fold$317 into $auto$mutex_share.cc:265:fold$321.
+  merging $macc model for $auto$mutex_share.cc:265:fold$319 into $auto$mutex_share.cc:265:fold$321.
+  merging $macc model for $auto$mutex_share.cc:265:fold$311 into $auto$mutex_share.cc:265:fold$315.
+  merging $macc model for $auto$mutex_share.cc:265:fold$313 into $auto$mutex_share.cc:265:fold$315.
+  merging $macc model for $auto$mutex_share.cc:265:fold$307 into $auto$mutex_share.cc:265:fold$309.
+  merging $macc model for $auto$mutex_share.cc:265:fold$303 into $auto$mutex_share.cc:265:fold$309.
+  merging $macc model for $auto$mutex_share.cc:265:fold$305 into $auto$mutex_share.cc:265:fold$309.
+  merging $macc model for $auto$mutex_share.cc:265:fold$299 into $auto$mutex_share.cc:265:fold$301.
+  merging $macc model for $auto$mutex_share.cc:265:fold$295 into $auto$mutex_share.cc:265:fold$301.
+  merging $macc model for $auto$mutex_share.cc:265:fold$297 into $auto$mutex_share.cc:265:fold$301.
+  merging $macc model for $auto$mutex_share.cc:265:fold$289 into $auto$mutex_share.cc:265:fold$291.
+  merging $macc model for $auto$mutex_share.cc:265:fold$285 into $auto$mutex_share.cc:265:fold$291.
+  merging $macc model for $auto$mutex_share.cc:265:fold$287 into $auto$mutex_share.cc:265:fold$291.
+  merging $macc model for $auto$mutex_share.cc:265:fold$281 into $auto$mutex_share.cc:265:fold$283.
+  merging $macc model for $auto$mutex_share.cc:265:fold$277 into $auto$mutex_share.cc:265:fold$283.
+  merging $macc model for $auto$mutex_share.cc:265:fold$279 into $auto$mutex_share.cc:265:fold$283.
+  merging $macc model for $auto$mutex_share.cc:265:fold$271 into $auto$mutex_share.cc:265:fold$275.
+  merging $macc model for $auto$mutex_share.cc:265:fold$273 into $auto$mutex_share.cc:265:fold$275.
+  merging $macc model for $auto$mutex_share.cc:265:fold$267 into $auto$mutex_share.cc:265:fold$269.
+  merging $macc model for $auto$mutex_share.cc:265:fold$263 into $auto$mutex_share.cc:265:fold$265.
+  merging $macc model for $auto$mutex_share.cc:265:fold$257 into $auto$mutex_share.cc:265:fold$265.
+  merging $macc model for $auto$mutex_share.cc:265:fold$261 into $auto$mutex_share.cc:265:fold$265.
+  merging $macc model for $auto$mutex_share.cc:265:fold$259 into $auto$mutex_share.cc:265:fold$265.
+  merging $macc model for $auto$mutex_share.cc:265:fold$253 into $auto$mutex_share.cc:265:fold$255.
+  merging $macc model for $auto$mutex_share.cc:265:fold$249 into $auto$mutex_share.cc:265:fold$255.
+  merging $macc model for $auto$mutex_share.cc:265:fold$251 into $auto$mutex_share.cc:265:fold$255.
+  merging $macc model for $auto$mutex_share.cc:265:fold$243 into $auto$mutex_share.cc:265:fold$247.
+  merging $macc model for $auto$mutex_share.cc:265:fold$245 into $auto$mutex_share.cc:265:fold$247.
+  merging $macc model for $auto$mutex_share.cc:265:fold$239 into $auto$mutex_share.cc:265:fold$241.
+  merging $macc model for $auto$mutex_share.cc:265:fold$235 into $auto$mutex_share.cc:265:fold$237.
+  merging $macc model for $auto$mutex_share.cc:265:fold$229 into $auto$mutex_share.cc:265:fold$237.
+  merging $macc model for $auto$mutex_share.cc:265:fold$233 into $auto$mutex_share.cc:265:fold$237.
+  merging $macc model for $auto$mutex_share.cc:265:fold$231 into $auto$mutex_share.cc:265:fold$237.
+  merging $macc model for $auto$mutex_share.cc:265:fold$225 into $auto$mutex_share.cc:265:fold$227.
+  merging $macc model for $auto$mutex_share.cc:265:fold$221 into $auto$mutex_share.cc:265:fold$227.
+  merging $macc model for $auto$mutex_share.cc:265:fold$223 into $auto$mutex_share.cc:265:fold$227.
+  merging $macc model for $auto$mutex_share.cc:265:fold$217 into $auto$mutex_share.cc:265:fold$219.
+  merging $macc model for $auto$mutex_share.cc:265:fold$213 into $auto$mutex_share.cc:265:fold$215.
+  merging $macc model for $auto$mutex_share.cc:265:fold$207 into $auto$mutex_share.cc:265:fold$211.
+  merging $macc model for $auto$mutex_share.cc:265:fold$209 into $auto$mutex_share.cc:265:fold$211.
+  merging $macc model for $auto$mutex_share.cc:265:fold$201 into $auto$mutex_share.cc:265:fold$205.
+  merging $macc model for $auto$mutex_share.cc:265:fold$203 into $auto$mutex_share.cc:265:fold$205.
+  merging $macc model for $auto$mutex_share.cc:265:fold$195 into $auto$mutex_share.cc:265:fold$199.
+  merging $macc model for $auto$mutex_share.cc:265:fold$189 into $auto$mutex_share.cc:265:fold$199.
+  merging $macc model for $auto$mutex_share.cc:265:fold$197 into $auto$mutex_share.cc:265:fold$199.
+  merging $macc model for $auto$mutex_share.cc:265:fold$193 into $auto$mutex_share.cc:265:fold$199.
+  merging $macc model for $auto$mutex_share.cc:265:fold$191 into $auto$mutex_share.cc:265:fold$199.
+  merging $macc model for $auto$mutex_share.cc:265:fold$183 into $auto$mutex_share.cc:265:fold$187.
+  merging $macc model for $auto$mutex_share.cc:265:fold$177 into $auto$mutex_share.cc:265:fold$187.
+  merging $macc model for $auto$mutex_share.cc:265:fold$185 into $auto$mutex_share.cc:265:fold$187.
+  merging $macc model for $auto$mutex_share.cc:265:fold$181 into $auto$mutex_share.cc:265:fold$187.
+  merging $macc model for $auto$mutex_share.cc:265:fold$179 into $auto$mutex_share.cc:265:fold$187.
+  merging $macc model for $auto$mutex_share.cc:265:fold$171 into $auto$mutex_share.cc:265:fold$175.
+  merging $macc model for $auto$mutex_share.cc:265:fold$165 into $auto$mutex_share.cc:265:fold$175.
+  merging $macc model for $auto$mutex_share.cc:265:fold$173 into $auto$mutex_share.cc:265:fold$175.
+  merging $macc model for $auto$mutex_share.cc:265:fold$169 into $auto$mutex_share.cc:265:fold$175.
+  merging $macc model for $auto$mutex_share.cc:265:fold$167 into $auto$mutex_share.cc:265:fold$175.
+  merging $macc model for $auto$mutex_share.cc:265:fold$161 into $auto$mutex_share.cc:265:fold$163.
+  merging $macc model for $auto$mutex_share.cc:265:fold$155 into $auto$mutex_share.cc:265:fold$163.
+  merging $macc model for $auto$mutex_share.cc:265:fold$159 into $auto$mutex_share.cc:265:fold$163.
+  merging $macc model for $auto$mutex_share.cc:265:fold$157 into $auto$mutex_share.cc:265:fold$163.
+  merging $macc model for $add$tc.v:238$26 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$21 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$19 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$32 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$28 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$27 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$25 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$23 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$22 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$20 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$31 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$30 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$24 into $add$tc.v:238$33.
+  merging $macc model for $add$tc.v:238$29 into $add$tc.v:238$33.
+  creating $alu model for $macc $auto$mutex_share.cc:265:fold$293.
+  creating $alu model for $macc $auto$mutex_share.cc:265:fold$409.
+  creating $alu model for $macc $auto$mutex_share.cc:265:fold$773.
+  creating $macc cell for $auto$mutex_share.cc:265:fold$163: $auto$alumacc.cc:365:replace_macc$778
+  creating $macc cell for $auto$mutex_share.cc:265:fold$255: $auto$alumacc.cc:365:replace_macc$779
+  creating $macc cell for $auto$mutex_share.cc:265:fold$309: $auto$alumacc.cc:365:replace_macc$780
+  creating $macc cell for $auto$mutex_share.cc:265:fold$275: $auto$alumacc.cc:365:replace_macc$781
+  creating $macc cell for $auto$mutex_share.cc:265:fold$199: $auto$alumacc.cc:365:replace_macc$782
+  creating $macc cell for $auto$mutex_share.cc:265:fold$215: $auto$alumacc.cc:365:replace_macc$783
+  creating $macc cell for $auto$mutex_share.cc:265:fold$265: $auto$alumacc.cc:365:replace_macc$784
+  creating $macc cell for $auto$mutex_share.cc:265:fold$291: $auto$alumacc.cc:365:replace_macc$785
+  creating $macc cell for $auto$mutex_share.cc:265:fold$205: $auto$alumacc.cc:365:replace_macc$786
+  creating $macc cell for $auto$mutex_share.cc:265:fold$175: $auto$alumacc.cc:365:replace_macc$787
+  creating $macc cell for $add$tc.v:238$33: $auto$alumacc.cc:365:replace_macc$788
+  creating $macc cell for $auto$mutex_share.cc:265:fold$241: $auto$alumacc.cc:365:replace_macc$789
+  creating $macc cell for $auto$mutex_share.cc:265:fold$211: $auto$alumacc.cc:365:replace_macc$790
+  creating $macc cell for $auto$mutex_share.cc:265:fold$269: $auto$alumacc.cc:365:replace_macc$791
+  creating $macc cell for $sub$tc.v:239$43: $auto$alumacc.cc:365:replace_macc$792
+  creating $macc cell for $auto$mutex_share.cc:265:fold$321: $auto$alumacc.cc:365:replace_macc$793
+  creating $macc cell for $auto$mutex_share.cc:265:fold$237: $auto$alumacc.cc:365:replace_macc$794
+  creating $macc cell for $auto$mutex_share.cc:265:fold$247: $auto$alumacc.cc:365:replace_macc$795
+  creating $macc cell for $auto$mutex_share.cc:265:fold$219: $auto$alumacc.cc:365:replace_macc$796
+  creating $macc cell for $auto$mutex_share.cc:265:fold$227: $auto$alumacc.cc:365:replace_macc$797
+  creating $macc cell for $auto$mutex_share.cc:265:fold$301: $auto$alumacc.cc:365:replace_macc$798
+  creating $macc cell for $auto$mutex_share.cc:325:pool_group$609: $auto$alumacc.cc:365:replace_macc$799
+  creating $macc cell for $auto$mutex_share.cc:265:fold$315: $auto$alumacc.cc:365:replace_macc$800
+  creating $macc cell for $auto$mutex_share.cc:265:fold$187: $auto$alumacc.cc:365:replace_macc$801
+  creating $macc cell for $auto$mutex_share.cc:265:fold$283: $auto$alumacc.cc:365:replace_macc$802
+  creating $alu cell for $auto$mutex_share.cc:265:fold$773: $auto$alumacc.cc:495:replace_alu$803
+  creating $alu cell for $auto$mutex_share.cc:265:fold$409: $auto$alumacc.cc:495:replace_alu$806
+  creating $alu cell for $auto$mutex_share.cc:265:fold$293: $auto$alumacc.cc:495:replace_alu$809
+  created 3 $alu and 25 $macc cells.
+
+10.13. Executing SHARE pass (SAT-based resource sharing).
+
+10.14. Executing OPT pass (performing simple optimizations).
+
+10.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+10.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+10.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 85 unused cells and 85 unused wires.
+<suppressed ~86 debug messages>
+
+10.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+10.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+10.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+10.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+10.14.16. Finished OPT passes. (There is nothing left to do.)
+
+10.15. Executing MEMORY pass.
+
+10.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+10.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+10.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+10.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+10.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+10.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+10.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+10.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+10.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+11.5. Finished fast OPT passes.
+
+12. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+13.6. Executing OPT_SHARE pass.
+
+13.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+13.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+13.10. Finished OPT passes. (There is nothing left to do.)
+Direct short products: 0.
+Column-based multiply-accumulates: 0.
+
+14. Executing MACCMAP pass (map $macc cells).
+Mapping tc.$auto$alumacc.cc:365:replace_macc$778 ($macc_v2).
+  add \in_34 (8 bits, unsigned)
+  add \in_38 (8 bits, unsigned)
+  add \in_36 (8 bits, unsigned)
+  add \in_35 (8 bits, unsigned)
+  add \in_39 (8 bits, unsigned)
+  add \in_37 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$779 ($macc_v2).
+  add \in_57 (8 bits, unsigned)
+  add \in_61 (8 bits, unsigned)
+  add \in_59 (8 bits, unsigned)
+  add \in_58 (8 bits, unsigned)
+  add \in_60 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$780 ($macc_v2).
+  add \in_12 (8 bits, unsigned)
+  add \in_14 (8 bits, unsigned)
+  add \in_5 (8 bits, unsigned)
+  add \in_13 (8 bits, unsigned)
+  add \in_8 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$781 ($macc_v2).
+  add \in_70 (8 bits, unsigned)
+  add \in_89 (8 bits, unsigned)
+  add \in_88 (8 bits, unsigned)
+  add \in_7 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$782 ($macc_v2).
+  add \in_50 (8 bits, unsigned)
+  add \in_52 (8 bits, unsigned)
+  add \in_51 (8 bits, unsigned)
+  add \in_15 (8 bits, unsigned)
+  add \in_53 (8 bits, unsigned)
+  add \in_17 (8 bits, unsigned)
+  add \in_10 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$783 ($macc_v2).
+  add \in_38 (8 bits, unsigned)
+  add \in_55 (8 bits, unsigned)
+  add \in_54 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$784 ($macc_v2).
+  add \in_62 (8 bits, unsigned)
+  add \in_66 (8 bits, unsigned)
+  add \in_64 (8 bits, unsigned)
+  add \in_63 (8 bits, unsigned)
+  add \in_67 (8 bits, unsigned)
+  add \in_65 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$785 ($macc_v2).
+  add \in_6 (8 bits, unsigned)
+  add \in_10 (8 bits, unsigned)
+  add \in_8 (8 bits, unsigned)
+  add \in_7 (8 bits, unsigned)
+  add \in_9 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$786 ($macc_v2).
+  add \in_31 (8 bits, unsigned)
+  add \in_33 (8 bits, unsigned)
+  add \in_29 (8 bits, unsigned)
+  add \in_4 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$787 ($macc_v2).
+  add \in_16 (8 bits, unsigned)
+  add \in_43 (8 bits, unsigned)
+  add \in_41 (8 bits, unsigned)
+  add \in_40 (8 bits, unsigned)
+  add \in_44 (8 bits, unsigned)
+  add \in_3 (8 bits, unsigned)
+  add \in_42 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$788 ($macc_v2).
+  add \in_1 (8 bits, unsigned)
+  add \in_18 (8 bits, unsigned)
+  add \in_16 (8 bits, unsigned)
+  add \in_3 (8 bits, unsigned)
+  add \in_14 (8 bits, unsigned)
+  add \in_8 (8 bits, unsigned)
+  add \in_20 (8 bits, unsigned)
+  add \in_19 (8 bits, unsigned)
+  add \in_5 (8 bits, unsigned)
+  add \in_17 (8 bits, unsigned)
+  add \in_6 (8 bits, unsigned)
+  add \in_15 (8 bits, unsigned)
+  add \in_22 (8 bits, unsigned)
+  add \in_12 (8 bits, unsigned)
+  add \in_4 (8 bits, unsigned)
+  add \in_21 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$789 ($macc_v2).
+  add \in_20 (8 bits, unsigned)
+  add \in_1 (8 bits, unsigned)
+  add \in_68 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$790 ($macc_v2).
+  add \in_19 (8 bits, unsigned)
+  add \in_14 (8 bits, unsigned)
+  add \in_32 (8 bits, unsigned)
+  add \in_15 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$791 ($macc_v2).
+  add \in_79 (8 bits, unsigned)
+  add \in_87 (8 bits, unsigned)
+  add \in_86 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$792 ($macc_v2).
+  add \w23 (8 bits, unsigned)
+  sub \in_30 (8 bits, unsigned)
+  sub \in_25 (8 bits, unsigned)
+  add \in_24 (8 bits, unsigned)
+  add \in_23 (8 bits, unsigned)
+  sub \in_26 (8 bits, unsigned)
+  add \in_4 (8 bits, unsigned)
+  sub \w27 (8 bits, unsigned)
+  add \in_8 (8 bits, unsigned)
+  add \in_28 (8 bits, unsigned)
+  sub \in_29 (8 bits, unsigned)
+  packed 5 (2) bits / 1 words into adder tree
+Mapping tc.$auto$alumacc.cc:365:replace_macc$793 ($macc_v2).
+  add \in_82 (8 bits, unsigned)
+  add \in_84 (8 bits, unsigned)
+  add \in_83 (8 bits, unsigned)
+  add \in_85 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$794 ($macc_v2).
+  add \in_39 (8 bits, unsigned)
+  add \in_24 (8 bits, unsigned)
+  add \in_74 (8 bits, unsigned)
+  add \in_73 (8 bits, unsigned)
+  add \in_47 (8 bits, unsigned)
+  add \in_53 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$795 ($macc_v2).
+  add \in_34 (8 bits, unsigned)
+  add \in_69 (8 bits, unsigned)
+  add \in_7 (8 bits, unsigned)
+  add \in_70 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$796 ($macc_v2).
+  add \in_6 (8 bits, unsigned)
+  add \in_56 (8 bits, unsigned)
+  add 8'11001111 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$797 ($macc_v2).
+  add \in_71 (8 bits, unsigned)
+  add \in_11 (8 bits, unsigned)
+  add \in_29 (8 bits, unsigned)
+  add \in_10 (8 bits, unsigned)
+  add \in_72 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$798 ($macc_v2).
+  add \in_9 (8 bits, unsigned)
+  add \in_6 (8 bits, unsigned)
+  add \in_11 (8 bits, unsigned)
+  add \in_3 (8 bits, unsigned)
+  add 8'00001100 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$799 ($macc_v2).
+  add $auto$rtlil.cc:2827:Or$581 (8 bits, unsigned)
+  sub $auto$rtlil.cc:2914:Mux$605 (8 bits, unsigned)
+  add $auto$rtlil.cc:2827:Or$603 (8 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+Mapping tc.$auto$alumacc.cc:365:replace_macc$800 ($macc_v2).
+  add \in_29 (8 bits, unsigned)
+  add \in_80 (8 bits, unsigned)
+  add \in_79 (8 bits, unsigned)
+  add \in_81 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$801 ($macc_v2).
+  add \in_45 (8 bits, unsigned)
+  add \in_12 (8 bits, unsigned)
+  add \in_47 (8 bits, unsigned)
+  add \in_46 (8 bits, unsigned)
+  add \in_49 (8 bits, unsigned)
+  add \in_48 (8 bits, unsigned)
+  add \in_35 (8 bits, unsigned)
+Mapping tc.$auto$alumacc.cc:365:replace_macc$802 ($macc_v2).
+  add \in_1 (8 bits, unsigned)
+  add \in_5 (8 bits, unsigned)
+  add \in_3 (8 bits, unsigned)
+  add \in_2 (8 bits, unsigned)
+  add \in_4 (8 bits, unsigned)
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+<suppressed ~24 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_SHARE pass.
+
+15.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~1 debug messages>
+
+15.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+15.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+15.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc.
+Performed a total of 0 changes.
+
+15.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+15.14. Executing OPT_SHARE pass.
+
+15.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+15.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+
+15.18. Finished OPT passes. (There is nothing left to do.)
+
+16. Executing Liberty frontend: cells.lib
+Imported 31 cell types from liberty file.
+Packed compressors: FAX1=629 HAX1=39 passthrough=12
+
+17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+
+18. Executing TECHMAP pass (map to technology primitives).
+
+18.1. Executing Verilog-2005 frontend: <PROJECT>/local/bin/../share/yosys/techmap.v
+Parsing Verilog input from `<PROJECT>/local/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+18.2. Continuing TECHMAP pass.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1373 debug messages>
+
+19. Executing OPT pass (performing simple optimizations).
+
+19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc.
+<suppressed ~348 debug messages>
+
+19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc'.
+Removed a total of 0 cells.
+
+19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc..
+Removed 302 unused cells and 715 unused wires.
+<suppressed ~303 debug messages>
+
+19.5. Finished fast OPT passes.
+
+20. Executing CHECK pass (checking for obvious problems).
+Checking module tc...
+Found and reported 0 problems.
+
+21. Executing ABC pass (technology mapping using ABC).
+
+21.1. Extracting gate netlist of module `\tc' to `<abc-temp-dir>/input.blif'..
+Extracted 1840 gates and 2374 wires to a netlist network with 533 inputs and 85 outputs.
+
+21.1.1. Executing ABC.
+Running ABC command: "<PROJECT>/deps/usr/bin/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w <PROJECT>/v6/engine/build/verify232/v5q24c/scratch/tmp29wgrq55/new/work/flex/cells.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.00 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFNEGX1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFPOSX1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFSR".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LATCH".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUFX1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUFX2".
+ABC: Library "gscl45nm" from "<PROJECT>/v6/engine/build/verify232/v5q24c/scratch/tmp29wgrq55/new/work/flex/cells.lib" has 25 cells (6 skipped: 4 seq; 2 tri-state; 0 no func; 0 dont_use).  Time =     0.00 sec
+ABC: Memory =    0.48 MB. Time =     0.00 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FAX1").
+ABC: + read_constr -v <PROJECT>/v6/engine/build/verify232/v5q24c/scratch/tmp29wgrq55/new/work/flex/abc.constr 
+ABC: Setting driving cell to be "BUFX2".
+ABC: Setting output load to be 0.000000.
+ABC: + source <PROJECT>/v6/engine/build/verify232/v5q24c/scratch/tmp29wgrq55/new/work/flex/map.abc 
+ABC: Cannot meet the target required times (600.00). Continue anyway.
+ABC: Cleanup removed 0 dangling nodes.
+ABC: WireLoad = "none"  Gates =   1558 ( 10.9 %)   Cap =  4.8 ff ( 11.2 %)   Area =     4476.18 ( 77.3 %)   Delay =  1041.86 ps  ( 12.3 %)               
+ABC: Path  0 --     355 : 0    1 pi      A =   0.00  Df =   6.3   -2.3 ps  S =   8.7 ps  Cin =  0.0 ff  Cout =   4.0 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     690 : 1    4 BUFX4   A =   2.82  Df =  48.6  -11.0 ps  S =  21.7 ps  Cin =  3.9 ff  Cout =  15.2 ff  Cmax = 999.3 ff  G =  370  
+ABC: Path  2 --     731 : 2    1 XOR2X1  A =   4.69  Df =  95.2  -10.3 ps  S =  41.3 ps  Cin =  5.3 ff  Cout =   1.8 ff  Cmax = 223.3 ff  G =   33  
+ABC: Path  3 --     732 : 2    1 AND2X2  A =   2.82  Df = 129.4   -9.4 ps  S =   9.2 ps  Cin =  1.8 ff  Cout =   2.3 ff  Cmax = 505.1 ff  G =  127  
+ABC: Path  4 --     733 : 2    2 OR2X2   A =   2.82  Df = 180.6  -11.1 ps  S =  19.5 ps  Cin =  2.3 ff  Cout =   7.5 ff  Cmax = 519.7 ff  G =  310  
+ABC: Path  5 --     734 : 2    2 XOR2X1  A =   4.69  Df = 238.1  -21.7 ps  S =  54.0 ps  Cin =  5.3 ff  Cout =   4.6 ff  Cmax = 223.3 ff  G =   85  
+ABC: Path  6 --     735 : 2    2 AND2X2  A =   2.82  Df = 277.4  -20.9 ps  S =  20.7 ps  Cin =  1.8 ff  Cout =   5.4 ff  Cmax = 505.1 ff  G =  296  
+ABC: Path  7 --     736 : 2    1 OR2X2   A =   2.82  Df = 322.2  -18.2 ps  S =   9.1 ps  Cin =  2.3 ff  Cout =   2.3 ff  Cmax = 519.7 ff  G =  100  
+ABC: Path  8 --     737 : 2    1 OR2X2   A =   2.82  Df = 369.6  -17.6 ps  S =  14.9 ps  Cin =  2.3 ff  Cout =   5.0 ff  Cmax = 519.7 ff  G =  208  
+ABC: Path  9 --     758 : 2    3 XNOR2X1 A =   4.69  Df = 429.6  -20.4 ps  S =  75.2 ps  Cin =  5.1 ff  Cout =   9.8 ff  Cmax = 228.3 ff  G =  188  
+ABC: Path 10 --     821 : 2    1 OR2X1   A =   2.35  Df = 469.2  -17.9 ps  S =  17.9 ps  Cin =  2.4 ff  Cout =   2.3 ff  Cmax =  70.0 ff  G =   97  
+ABC: Path 11 --     822 : 2    1 OR2X2   A =   2.82  Df = 512.8  -15.5 ps  S =   9.0 ps  Cin =  2.3 ff  Cout =   1.8 ff  Cmax = 519.7 ff  G =   77  
+ABC: Path 12 --     831 : 2    3 AND2X2  A =   2.82  Df = 558.7  -21.5 ps  S =  28.0 ps  Cin =  1.8 ff  Cout =  10.7 ff  Cmax = 505.1 ff  G =  570  
+ABC: Path 13 --     971 : 2    1 OR2X2   A =   2.82  Df = 603.6  -21.5 ps  S =   7.5 ps  Cin =  2.3 ff  Cout =   1.8 ff  Cmax = 519.7 ff  G =   77  
+ABC: Path 14 --     984 : 2    2 AND2X2  A =   2.82  Df = 645.1  -24.0 ps  S =  21.5 ps  Cin =  1.8 ff  Cout =   7.9 ff  Cmax = 505.1 ff  G =  419  
+ABC: Path 15 --    1046 : 2    1 OR2X2   A =   2.82  Df = 689.1  -23.9 ps  S =  14.3 ps  Cin =  2.3 ff  Cout =   1.8 ff  Cmax = 519.7 ff  G =   77  
+ABC: Path 16 --    1048 : 2    1 AND2X2  A =   2.82  Df = 727.4  -26.8 ps  S =  16.5 ps  Cin =  1.8 ff  Cout =   5.7 ff  Cmax = 505.1 ff  G =  296  
+ABC: Path 17 --    1049 : 2    1 XOR2X1  A =   4.69  Df = 777.2  -19.1 ps  S =  43.6 ps  Cin =  5.3 ff  Cout =   2.3 ff  Cmax = 223.3 ff  G =   39  
+ABC: Path 18 --    1057 : 2    1 AND2X1  A =   2.35  Df = 806.1  -15.6 ps  S =  28.5 ps  Cin =  2.1 ff  Cout =   1.8 ff  Cmax = 137.4 ff  G =   85  
+ABC: Path 19 --    1059 : 2    2 AND2X2  A =   2.82  Df = 842.1  -15.5 ps  S =  14.1 ps  Cin =  1.8 ff  Cout =   3.8 ff  Cmax = 505.1 ff  G =  211  
+ABC: Path 20 --    1262 : 2    1 OR2X2   A =   2.82  Df = 885.3  -13.6 ps  S =  13.0 ps  Cin =  2.3 ff  Cout =   1.8 ff  Cmax = 519.7 ff  G =   77  
+ABC: Path 21 --    1264 : 2    1 AND2X2  A =   2.82  Df = 917.4  -14.0 ps  S =   8.7 ps  Cin =  1.8 ff  Cout =   1.8 ff  Cmax = 505.1 ff  G =   98  
+ABC: Path 22 --    1266 : 2    1 AND2X2  A =   2.82  Df = 949.4  -15.9 ps  S =   9.5 ps  Cin =  1.8 ff  Cout =   1.8 ff  Cmax = 505.1 ff  G =   98  
+ABC: Path 23 --    1275 : 2    2 AND2X2  A =   2.82  Df = 982.2  -17.3 ps  S =   8.6 ps  Cin =  1.8 ff  Cout =   2.3 ff  Cmax = 505.1 ff  G =  127  
+ABC: Path 24 --    2082 : 2    1 OR2X2   A =   2.82  Df =1025.8  -16.6 ps  S =  24.4 ps  Cin =  2.3 ff  Cout =   2.5 ff  Cmax = 519.7 ff  G =  103  
+ABC: Path 25 --    2152 : 3    1 NAND3X1 A =   2.35  Df =1041.9   -2.3 ps  S =  26.5 ps  Cin =  2.7 ff  Cout =   0.0 ff  Cmax =   0.0 ff  G =    0  
+ABC: Start-point = pi354 ($auto$maccmap.cc:240:synth$837.B [1]).  End-point = po78 (\out_1 [7]).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+21.1.2. Re-integrating ABC results.
+ABC RESULTS:            AND2X1 cells:      214
+ABC RESULTS:            AND2X2 cells:       26
+ABC RESULTS:           AOI21X1 cells:       34
+ABC RESULTS:           AOI22X1 cells:      113
+ABC RESULTS:             BUFX2 cells:       21
+ABC RESULTS:             BUFX4 cells:        7
+ABC RESULTS:             INVX1 cells:      140
+ABC RESULTS:             INVX2 cells:        2
+ABC RESULTS:           NAND2X1 cells:      233
+ABC RESULTS:           NAND3X1 cells:      113
+ABC RESULTS:            NOR2X1 cells:       34
+ABC RESULTS:            NOR3X1 cells:       27
+ABC RESULTS:           OAI21X1 cells:       60
+ABC RESULTS:             OR2X1 cells:      131
+ABC RESULTS:             OR2X2 cells:       33
+ABC RESULTS:           XNOR2X1 cells:      163
+ABC RESULTS:            XOR2X1 cells:      207
+ABC RESULTS:        internal signals:     1756
+ABC RESULTS:           input signals:      533
+ABC RESULTS:          output signals:       85
+Removing temp directory.
+Removed 0 unused cells and 1158 unused wires.
+
+22. Printing statistics.
+
+=== tc ===
+
+   Number of wires:               1881
+   Number of wire bits:           3884
+   Number of public wires:         128
+   Number of public wire bits:     814
+   Number of ports:                126
+   Number of port bits:            798
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2226
+     AND2X1                        214
+     AND2X2                         26
+     AOI21X1                        34
+     AOI22X1                       113
+     BUFX2                          21
+     BUFX4                           7
+     FAX1                          629
+     HAX1                           39
+     INVX1                         140
+     INVX2                           2
+     NAND2X1                       233
+     NAND3X1                       113
+     NOR2X1                         34
+     NOR3X1                         27
+     OAI21X1                        60
+     OR2X1                         131
+     OR2X2                          33
+     XNOR2X1                       163
+     XOR2X1                        207
+
+   Chip area for module '\tc': 10267.814700
+     of which used for sequential elements: 0.000000 (0.00%)
+
+23. Executing Verilog backend.
+Dumping module `\tc'.
