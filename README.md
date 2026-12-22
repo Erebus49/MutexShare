@@ -4,11 +4,13 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V5 · 归档 10,000 对独立实测与逐例审计
+## V5 · 整理设计、实现和实验结果技术报告
 
-纳入 20,000 次独立运行、50,000 份映射的记录、工作簿与复算脚本。
+保留原始 UTF-8 文本和公开集的适用边界。
 
 [源码与使用说明](engine/README.md)
+
+[技术报告](docs/MutexShare-V5-Technical-Report.txt)
 
 ## 版本记录
 
