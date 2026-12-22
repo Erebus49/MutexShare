@@ -6,6 +6,12 @@
 
 [技术报告 TXT](docs/MutexShare-V5-Technical-Report.txt) · [设计与实现](engine/DESIGN.md) · [构建说明](engine/README.md) · [全量结果](results/v5-paired/README.md) · [工作簿](results/v5-paired/MutexShare-V5.xlsx) · [逐例数据](results/v5-paired/pairs.csv)
 
+## V6 离线交付
+
+[下载离线源码包](releases/v6/01-MutexShare-V5-Paired-Source.zip)
+
+解压后进入 `MutexShare-V5/`，执行 `JOBS=4 bash build.sh` 和 `bash fetch-cases.sh`。包内含 17 个依赖、5,000 个公开电路及工艺库。Ubuntu 24.04 x86-64 需系统提供 `libtcl8.6`。
+
 ## V5 公开集结果
 
 对 5,000 个电路分别进行有约束和无约束综合。每例每个场景在同一组四个物理核上先后执行独立的原版 Yosys 和 V5，两种先后顺序各占一半，共 10,000 对、20,000 次运行。平台为双路 AMD EPYC 9755，24 组并发，组内共享 L3、组间分属不同 L3，频率目标 3.0 GHz。
@@ -17,7 +23,7 @@
 
 面积与 TNS 先逐例计算相对降幅，再等权平均。另有 [30 例 WNS 下降](results/v5-paired/exceptions.csv)，4,999 例仍有负裕量。两套程序的最终网表均通过二值向量仿真。全量形式等价、行业工具对照、企业盲测和官方评分仍待验证。有约束原版计时含额外 JSON 导出。详见[计时口径和复核记录](results/v5-paired/README.md)。
 
-## 复现
+## 从仓库中的 V5 源码复现
 
 使用无空格路径，推荐 Ubuntu 26.04 x86-64。Ubuntu 24.04 默认软件源缺少锁定版本时，可先将与 [校验清单](engine/lock/packages.sha256) 一致的 17 个 deb 放入 `engine/deps/pkgs/`。公开输入和工艺库由脚本按固定版本下载并校验。
 
@@ -64,4 +70,4 @@ cp -R results/v5-paired "$work/"
 
 ## 许可
 
-本项目原创代码采用 [MIT](LICENSE) 许可。随附的 [Yosys](engine/vendor/Yosys-COPYING)、[cxxopts](engine/vendor/cxxopts-LICENSE) 及其所含第三方文件保留各自许可。公开题库和工艺库由构建流程单独获取。
+本项目原创代码采用 [MIT](LICENSE) 许可。随附的 [Yosys](engine/vendor/Yosys-COPYING)、[cxxopts](engine/vendor/cxxopts-LICENSE) 及其所含第三方文件保留各自许可。离线包内的第三方软件、公开题库与工艺库保留各自的许可条件。
