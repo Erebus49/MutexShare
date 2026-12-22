@@ -1,0 +1,45 @@
+{
+  "case": "case_2255",
+  "source": "2588bad556334dcecbec3be8d656ce2a4390871520ae5e32ed67b900e2b76906",
+  "net": {
+    "sdc": "263a85d1b458afe073c95a1132fa541fd4d319413452e6f844f876f4a22196df",
+    "free": "f4849e95579f8bc2c55eaffe0b4df8e37e92d723a31f1938835fd8a8784eecff"
+  },
+  "checks": {
+    "standard_sdc": "PASS",
+    "standard_free": "PASS",
+    "arithmetic_sdc": "PASS",
+    "arithmetic_free": "PASS",
+    "sdc_free": "PASS"
+  },
+  "sizes": {
+    "standard": [
+      "19780",
+      "1429",
+      "0",
+      "224",
+      "18351"
+    ],
+    "arithmetic": [
+      "19724",
+      "1429",
+      "0",
+      "224",
+      "18295"
+    ],
+    "sdc": [
+      "19578",
+      "1429",
+      "0",
+      "224",
+      "18149"
+    ],
+    "free": [
+      "21621",
+      "1429",
+      "0",
+      "224",
+      "20192"
+    ]
+  }
+}

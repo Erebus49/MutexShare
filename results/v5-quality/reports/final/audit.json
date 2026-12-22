@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "SAT_checks": 551,
+    "arrival_held": 476,
+    "arrival_permuted": 5050,
+    "arrival_pooled": 7830,
+    "arrival_soft": 182,
+    "case2255_extra_cec": 5,
+    "commands": 10000,
+    "flex_tree": 1936,
+    "gate_cec_PASS": 10,
+    "gate_cec_TIMEOUT": 2,
+    "maps": 40000,
+    "paired_commands": 392,
+    "rebuilt_matched": 26,
+    "rtl_cec_PASS": 12,
+    "vectors": 5984128,
+    "wns_or_area_tns_unavoidable": 7
+  },
+  "groups": 16,
+  "original_first": {
+    "free": 49,
+    "sdc": 49
+  },
+  "script_hashes": {
+    "free/arrival": "b9b196b8f1a3b42ce369dccb5d3a049c4ac35bfff46251b8d60ff4b2a2156aa9",
+    "free/flex": "7325268e150a4f5f85d14b0865c4b13f5ef0c4584d793bad378a088c63495b74",
+    "free/guard": "c0c6c37d6f2c4c2e05e3090d353df80b165252942306127a4fd71109fed553e6",
+    "free/native": "36ee468931b5cafb39449631e4d4040f223a3d97e053d916a9813189264cc656",
+    "sdc/arrival": "d328e2a95a99aba45868a0bab37dabc568d1941ff55425728fb6672b86385be2",
+    "sdc/flex": "862b019c5a7b5a5765b7d3be89af79149934604f9b709c932d5c66c07df82e4f",
+    "sdc/guard": "c71638a91b4f9072eab2aaf6377a475e1f474901e9d85ee3e68dafc06d07517f",
+    "sdc/native": "f08fbd299b015a21dffca30693c731e8c9684e01b6c2bf5592ce3ffc48230e7a"
+  },
+  "sockets": {
+    "0": 4982,
+    "1": 5018
+  }
+}
