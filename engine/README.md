@@ -2,7 +2,7 @@
 
 华为茶思屋 EDA 第五期第 3 题。版本 V3，基于 Yosys 0.52。
 
-[算法说明](DESIGN.md) · [方案摘要](ABSTRACT.txt) · [公开集自测](SELFTEST.md) · [原题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开用例](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2)
+[新旧独立对照与复现](PAIRED.md) · [算法说明](DESIGN.md) · [方案摘要](ABSTRACT.txt) · [公开集自测](SELFTEST.md) · [原题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开用例](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2)
 
 ## 构建与运行
 
@@ -28,7 +28,9 @@ bash run.sh --rtl cases/case/case_0001/tc.v \
 
 每次使用新的输出目录。`net.v` 是最终门级网表，`candidate.v` 是改写后的 RTL，`decision.json` 记录四份面积、适用的时序指标、选择结果、仿真向量数和耗时。`work/` 保留各实现的脚本、网表与日志。`--sdc` 缺省时不读取时序约束，不计算 TNS。命令返回非零退出码时，请保留日志排查，不将中间网表作为结果。
 
-### 全量公开集复现
+### 新版全量公开集复现
+
+本节运行新版，并在内部重建基线。要独立执行原版和新版并分开计时，参见[同核对照](PAIRED.md)。
 
 ```bash
 python3 benchmark.py --cases cases --out all-results
@@ -40,13 +42,14 @@ python3 benchmark.py --cases cases --out all-results
 
 ## 输入范围
 
-入口支持公开集格式的二值组合电路，顶层为 `tc`，库为 `gscl45nm.lib`。共享优化作用于 Yosys RTLIL，电路编号和题库注释不参与选择。仿真向量生成器使用题库的端口与选择段格式，目录名参与随机种子。企业格式、其他单元库、含状态或四态逻辑的输入需另核验。请只运行可信的 SDC 和 RTL 文件。
+入口支持公开集格式的二值组合电路，顶层为 `tc`，库为 `gscl45nm.lib`。共享优化作用于 Yosys RTLIL，电路编号和题库注释不参与选择。仿真向量生成器使用题库的端口与选择段格式，目录名参与随机种子。请保留题库中 `// dp expressions` 和 `// selects` 等分段注释。缺少注释可能导致综合后的向量生成步骤失败。企业格式、其他单元库、含状态或四态逻辑的输入需另核验。请只运行可信的 SDC 和 RTL 文件。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
 | `src/` | 互斥共享、闭包求解、乘法树平衡、列压缩及专用单元映射 |
+| `tools/paired/` | 独立原版入口、顺序生成与成对计时 |
 | `tools/submission/` | 单例实现、公共映射流程和门级仿真检查 |
 | `tools/large_policy.py` | 候选筛选与平衡策略 |
 | `tests/vectors.py` | 原始 RTL 的定向及随机输入生成 |
