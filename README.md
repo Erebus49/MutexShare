@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V5 · 量化取消内部基线的影响和最差裕量变化
+## V5 · 增加分块交叉顺序和 24 组独立评测驱动
 
-记录四路消融、按规模分组、难例及验证结果。
+沿用 V5 优化代码，仅补充外部复测程序和重放说明。
 
 [源码与使用说明](engine/README.md)
 
