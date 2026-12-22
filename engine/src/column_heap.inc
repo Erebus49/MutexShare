@@ -106,6 +106,21 @@ struct ColumnHeap {
         }
         m->addAdd(NEW_ID,u,v,out);
     }
+    // Short products: form only the bit pairs that can reach the output.
+    // Interpret each signed top bit as having a negative coefficient.
+    // put() supplies the modular two's-complement correction for each negative bit.
+    void short_product(const Macc::port_t &p) {
+        const int na=GetSize(p.in_a), nb=GetSize(p.in_b);
+        for (int j=0;j<nb && j<width;++j) {
+            int count=std::min(na,width-j);
+            auto pp=m->And(NEW_ID,p.in_a.extract(0,count),SigSpec(p.in_b[j],count));
+            for (int i=0;i<count;++i) {
+                bool negative=p.do_subtract ^ (p.is_signed && i==na-1) ^ (p.is_signed && j==nb-1);
+                put(pp[i],i+j,negative);
+            }
+        }
+    }
+
 };
 
 struct ColumnProducts : public Pass {
@@ -116,7 +131,11 @@ struct ColumnProducts : public Pass {
     }
     void execute(std::vector<std::string> args,Design *design) override {
         extra_args(args,1,design);
-        int done=0;
+        int done=0, compacted=0;
+        bool compact=design->scratchpad_get_bool("mutex.short_products",false);
+        int limit=design->scratchpad_get_bool("mutex.wide",false) ? 32 : 16;
+        design->scratchpad_set_bool("mutex.short_products",false);
+        design->scratchpad_set_bool("mutex.wide",false);
         for (auto m:design->selected_whole_modules_warn()) {
             if (m->get_blackbox_attribute() || m->has_processes_warn()) continue;
             for (auto cell:m->selected_cells()) {
@@ -136,12 +155,16 @@ struct ColumnProducts : public Pass {
                 if (!ok || !mul) continue;
                 ColumnHeap heap(m,w);
                 for (auto &p:mac.ports)
-                    if (p.in_b.empty()) heap.addend(p); else heap.product(p);
+                    if (p.in_b.empty()) heap.addend(p);
+                    else if (compact && w<=limit && std::min(GetSize(p.in_a),GetSize(p.in_b))<=limit/2) {
+                        heap.short_product(p);++compacted;
+                    } else heap.product(p);
                 heap.finish(y);
                 m->remove(cell);
                 ++done;
             }
         }
+        if (compact) log("Direct short products: %d.\n",compacted);
         log("Column-based multiply-accumulates: %d.\n",done);
     }
 } ColumnProducts;

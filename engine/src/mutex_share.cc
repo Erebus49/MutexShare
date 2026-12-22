@@ -404,4 +404,5 @@ struct MutexSharePass : public Pass {
     }
 } MutexSharePass;
 
+#include "demand.inc"
 PRIVATE_NAMESPACE_END

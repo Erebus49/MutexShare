@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V3 · 发布双场景同核独立对照结果
+## V4 · 跨输出共享互斥乘法并直接压缩短乘积
 
-在 10,000 对结果中核对内部基线与独立原版，并分解各阶段用时。
+用需求传播和有序二叉决策图判断互斥关系，保留 V3 选解保护。
 
 [源码与使用说明](engine/README.md)
 

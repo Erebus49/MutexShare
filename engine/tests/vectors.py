@@ -14,12 +14,17 @@ def unpack(x):
 
 class Graph:
     def __init__(self,src,split=False):
-        self.head,sel=src.split('// selects\n')
+        # Segment by actual selection statements. Generator comments are not inputs.
+        clean=re.sub(r"//[^\n]*|/\*.*?\*/", " ", src, flags=re.S)
+        start=re.search(r"\balways\b|\bassign\s+\w+\s*=\s*sel_\d+\s*\?",clean)
+        if not start:
+            raise ValueError("No supported selection statement in public-format tc module")
+        self.head,sel=clean[:start.start()],clean[start.start():]
         ports=re.findall(PORT,self.head)
         w=self.w={n:int(msb or '0')+1 for k,msb,n in ports}
         self.ins=[n for k,b,n in ports if k=='input']
         self.outs=[n for k,b,n in ports if k=='output']
-        self.dp=dict(re.findall(ASSIGN,self.head.split('// dp expressions')[1]))
+        self.dp=dict(re.findall(ASSIGN,self.head))
         self.ext=set(self.outs)
         for n,expr in re.findall(ASSIGN,self.head):
             self.ext.update(re.findall(REF,expr))

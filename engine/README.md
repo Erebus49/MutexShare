@@ -1,59 +1,46 @@
-# 逻辑综合中算术与选择逻辑的互斥共享优化
+# MutexShare V4 · 算术与选择逻辑的互斥共享
 
-华为茶思屋 EDA 第五期第 3 题。版本 V3，基于 Yosys 0.52。
+本研究版基于 Yosys 0.52，面向二值组合电路。新增乘法器跨输出共享与短乘积直接列压缩。每个电路生成 4 份完整门级网表，在当前运行内重建 V3 的选择，再检查新方案能否替换。无需历史测量数据。
 
-[新旧独立对照与复现](PAIRED.md) · [算法说明](DESIGN.md) · [方案摘要](ABSTRACT.txt) · [公开集自测](SELFTEST.md) · [原题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开用例](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2)
+[算法和边界](DESIGN.md) · [题面](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开输入](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2)
 
-## 构建与运行
+## 从源码构建
 
-建议 Linux x86-64、Ubuntu 26.04、Python 3.10 以上、GNU make、G++、Git、Bash、GNU coreutils、util-linux、dpkg 和可用的 Ubuntu 软件源。解压至不含空格的路径，在本目录运行。构建将依赖解包到项目内，普通用户即可执行。
+建议使用不含空格的路径、Linux x86-64、Ubuntu 26.04、Python 3.10 以上、GNU make、G++、Git、Bash、GNU coreutils、util-linux 和 dpkg。构建脚本使用普通用户权限，在工程内解包依赖。在线构建需要与锁定版本相符的 Ubuntu 软件源。也可预先将经过校验的 deb 放入 `deps/pkgs/`。安装后移动工程需重新编译。
 
 ```bash
 sha256sum --quiet -c SHA256SUMS
 JOBS=4 bash build.sh
 bash fetch-cases.sh
-python3 benchmark.py --ids 1 656 --out check
+python3 -B benchmark.py --ids 1 7 11 4789 --out check
 ```
 
-`build.sh` 从包内的定版 Yosys 源码构建主程序和两个插件。首次构建通过 `apt-get download` 获取 `lock/ubuntu-26.04-amd64.txt` 中的定版依赖，再按 `lock/packages.sha256` 验证。离线或软件源已更新时，可将与哈希一致的 deb 预放在 `deps/pkgs/`。编译产物使用本地路径，移至其他目录后需重新构建。`fetch-cases.sh` 获取指定提交，核对 5,000 份 RTL、5,000 份 SDC 和工艺库的哈希。已有对应题库时也可直接在 `--cases` 中指定其根目录。
+`vendor/` 内含 Yosys 快照及许可，提交为 `fee39a3284c90249e1d9684cf6944ffbbcbb8f90`，cxxopts 提交为 `4bf61f08697b110d9e3991864650a405b3dd515d`。`lock/` 保存软件包版本、哈希、5,000 份 RTL、5,000 份 SDC 和工艺库的哈希。已有题库时可把 `cases` 指向该目录，再执行 `bash fetch-cases.sh` 检查。
 
-### 单例导出
+## 复现一次选解
 
 ```bash
-bash run.sh --rtl cases/case/case_0001/tc.v --sdc cases/case/case_0001/tc.sdc \
-  --lib cases/lib/gscl45nm.lib --out run-sdc
-bash run.sh --rtl cases/case/case_0001/tc.v \
-  --lib cases/lib/gscl45nm.lib --out run-free
+bash run.sh --rtl cases/case/case_1551/tc.v --lib cases/lib/gscl45nm.lib \
+  --sdc cases/case/case_1551/tc.sdc --out trial-sdc
+bash run.sh --rtl cases/case/case_1551/tc.v --lib cases/lib/gscl45nm.lib --out trial-free
+bash tools/paired/old.sh --rtl cases/case/case_1551/tc.v \
+  --lib cases/lib/gscl45nm.lib --out baseline-free
 ```
 
-每次使用新的输出目录。`net.v` 是最终门级网表，`candidate.v` 是改写后的 RTL，`decision.json` 记录四份面积、适用的时序指标、选择结果、仿真向量数和耗时。`work/` 保留各实现的脚本、网表与日志。`--sdc` 缺省时不读取时序约束，不计算 TNS。命令返回非零退出码时，请保留日志排查，不将中间网表作为结果。
+每次指定新目录。`net.v` 是选择并仿真通过的门级网表，`candidate.v` 是对应的中间 RTL。`work/` 保留各路线的脚本、网表与日志。独立基线 `old.sh` 不加载自定义插件。没有 `--sdc` 时采用无约束综合，不读取 SDC，不计算 TNS。命令失败时应检查日志。
 
-### 新版全量公开集复现
+`decision.json` 保存四路测量值、选择和验证信息。`prior_mode` 是当前运行复现的 V3 解，`chosen` 是导出的实现，`changed_vs_v3` 标识是否采用新方案。`flex.route` 在 `measurements` 下说明第四路的具体变换。`saved` 计数的是这一候选在 RTLIL 绑定时减少的乘法操作，不能当成门级单元数。`short` 为走直接部分积路径的乘积数。
 
-本节运行新版，并在内部重建基线。要独立执行原版和新版并分开计时，参见[同核对照](PAIRED.md)。
+## 批量与验证
 
 ```bash
-python3 benchmark.py --cases cases --out all-results
+python3 -B benchmark.py --cases cases --out all-results
+source env.sh
+python3 -B tests/short_formal.py -j 4
 ```
 
-默认逐个电路执行，每次调用最多占用四个物理核。可用 `taskset -c` 指定同一插槽的四个不同物理核。在有足够空闲资源时，`-j N` 并行处理 N 个独立电路，要求至少 4N 个物理核。批量模式为每个用例分别执行两个场景，输出逐例 JSON、`decisions.csv` 和 `summary.json`。批量模式会清理临时网表，单例导出可保留网表。
+全量批处理共执行 10,000 次入口。默认逐个设计，每次最多用 4 个物理核。可用 `taskset` 限定核，或在资源足够时用 `benchmark.py -j N` 同时处理 N 个设计。批处理保存逐例 JSON、`decisions.csv` 和 `summary.json`，清理临时网表。批量耗时从外部调用到进程退出，脚本不设置主机频率。研究版尚未完成独立的锁频计时。
 
-每个电路都从原始 RTL 生成基线与候选。计时从调用入口前到进程退出，包含检查和导出。调度、事后复核及汇总在计时区间外。部署脚本不修改主机频率。比较耗时时应记录处理器、频率、核绑定、并行任务数及工具版本。若需与自测对照，可在测试设备上将每核频率上下限设为 3.0 GHz，每个物理核只使用一个硬件线程。
+优化插件工作在 RTLIL 上。配套命令行的输入与功能验证器支持公开题库的 `tc` 顶层、`sel_*` 等端口及选择表达式、`gscl45nm.lib`。选择语句由代码识别，可以去掉生成器的分段注释。目录名只用作测试向量的种子及记录标识。只处理可信的 RTL、SDC 与库文件。企业格式、任意 Verilog、状态逻辑和四态语义都需要另行适配或核验。
 
-## 输入范围
-
-入口支持公开集格式的二值组合电路，顶层为 `tc`，库为 `gscl45nm.lib`。共享优化作用于 Yosys RTLIL，电路编号和题库注释不参与选择。仿真向量生成器使用题库的端口与选择段格式，目录名参与随机种子。请保留题库中 `// dp expressions` 和 `// selects` 等分段注释。缺少注释可能导致综合后的向量生成步骤失败。企业格式、其他单元库、含状态或四态逻辑的输入需另核验。请只运行可信的 SDC 和 RTL 文件。
-
-## 目录
-
-| 路径 | 内容 |
-|---|---|
-| `src/` | 互斥共享、闭包求解、乘法树平衡、列压缩及专用单元映射 |
-| `tools/paired/` | 独立原版入口、顺序生成与成对计时 |
-| `tools/submission/` | 单例实现、公共映射流程和门级仿真检查 |
-| `tools/large_policy.py` | 候选筛选与平衡策略 |
-| `tests/vectors.py` | 原始 RTL 的定向及随机输入生成 |
-| `vendor/` | Yosys 0.52 源码快照和上游许可。Yosys 提交 `fee39a3284c90249e1d9684cf6944ffbbcbb8f90`，cxxopts 提交 `4bf61f08697b110d9e3991864650a405b3dd515d` |
-| `lock/` | 构建依赖和公开输入的版本及哈希 |
-
-本包不含评测机器的账号配置、调频脚本、商用工具或企业盲测数据。
+代码和公开集质量复核数据分包提供。本包不含机器账号、调频程序、其他项目文件或历史评测成绩。

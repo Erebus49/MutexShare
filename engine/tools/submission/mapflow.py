@@ -53,9 +53,20 @@ def flow(mode, d, rtl, lib, sdc):
     front = ''
     synth = 'synth -top tc -noabc'
     if mode != 'base':
-        flag = {'pack_heap_tree_guard':' -guard', 'pack_heap_tree_native':'',
-                'pack_heap_tree_partial':' -partial'}[mode]
-        front = 'mutex_share'+flag+'; opt_clean; balance_products; '
+        # Experimental modes are explicit controls, never evaluated in addition
+        # to the four maps by the production entry point.
+        act = {
+            'pack_heap_tree_guard':'mutex_share -guard',
+            'pack_heap_tree_native':'mutex_share',
+            'pack_heap_tree_partial':'mutex_share -partial',
+            'adaptive':'mutex_adapt',
+            'demand_only':'mutex_adapt -demand',
+            'early':'mutex_adapt -early',
+            'compact':'mutex_adapt -compact',
+            'wide':'mutex_adapt -wide',
+            'flex':'mutex_adapt -wide' if sdc else 'mutex_adapt -compact',
+        }[mode]
+        front = act+'; opt_clean; balance_products; '
         synth += (' -run :fine; opt -fast -full; memory_map; opt -full; column_products; maccmap; '
                   'opt -full; read_liberty -lib -ignore_miss_func cells.lib; pack_compressors; '
                   'opt_clean; techmap; opt -fast; check -assert')
@@ -70,6 +81,14 @@ def flow(mode, d, rtl, lib, sdc):
     log=run([YOSYS,'-Q','-T','-m',PLUGIN,'-m',LARGE,'-s','run.ys'],d)
     (d/'synth.log').write_text(log)
     row = dict(mode=mode, area=area(log))
+    if mode in ('adaptive','early','compact','wide','flex'):
+        row['route']=re.search(r'Adaptive route: (\w+)',log)[1]
+        short=re.search(r'Direct short products: (\d+)',log)
+        if short:
+            row['short']=int(short[1])
+        found=re.search(r'Demand binding: products=(\d+) saved=(\d+) groups=(\d+) multifanout=(\d+) nodes=(\d+)',log)
+        if found:
+            row.update(dict(zip(('products','saved','groups','multifanout','nodes'),map(int,found.groups()))))
     if sdc:
         row['tns'],row['worst_slack']=eval_sta(d)
     return row
