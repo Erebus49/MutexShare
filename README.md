@@ -4,9 +4,9 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-## V4 · 跨输出共享互斥乘法并直接压缩短乘积
+## V4 · 归档公开集质量对照和结构消融
 
-用需求传播和有序二叉决策图判断互斥关系，保留 V3 选解保护。
+逐例比较第四路的替换效果，保留形式验证记录和可重算的测量数据。
 
 [源码与使用说明](engine/README.md)
 
@@ -19,6 +19,7 @@
 | [v3-large](https://github.com/Erebus49/MutexShare/tree/v3-large) | 平衡乘法树并按列压缩大电路的部分积 | [源码](https://github.com/Erebus49/MutexShare/tree/v3-large/engine) |
 | [v3-locked](https://github.com/Erebus49/MutexShare/tree/v3-locked) | 归档首轮全量锁频复测与回退分析 | [实验记录](results/v3-locked/README.md) |
 | [v3](https://github.com/Erebus49/MutexShare/tree/v3) | 发布双场景同核独立对照结果 | [实验记录](results/v3-paired/README.md) |
+| [v4](https://github.com/Erebus49/MutexShare/tree/v4) | 归档公开集质量对照和结构消融 | [实验记录](results/v4/README.md) |
 
 历史由交付归档重建。各提交的作者时间和提交时间均取相应归档的文件修改时间，精确到秒。早期版本将相同的上游代码归并为一个源码包，并移除了文档中的本机绝对路径。
 
