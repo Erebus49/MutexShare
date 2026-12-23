@@ -15,3 +15,4 @@ mtime	tag	file	sha256	repository_path
 2026-12-22T04:08:09-08:00	-	MutexShare-V5-Technical-Report.txt	47579f20f1b9409c9b04bf8675acb2822171e5062d6c50d7cdbab76409210aba	docs/MutexShare-V5-Technical-Report.txt
 2026-12-22T04:12:52-08:00	v5	02-MutexShare-V5-Results.zip	59465c743998cd26fbf781391f2b1469ef6ce70e8e8496ab0984b5cb90c515d5	results/v5-paired/
 2026-12-22T04:48:02-08:00	-	01-MutexShare-V5-Paired-Source.zip	0a6df65e0983748028511ae553bc8edc1b274a94589aab5ae3994fb77af819ec	releases/v6/01-MutexShare-V5-Paired-Source.zip
+2026-12-22T21:09:48-08:00	v6	逻辑综合中运算与选择逻辑互斥共享优化技术研究方案.txt	dd7e9a60f129fd5f625f32499d11e1692479d90ac96d17f4fee43a35c4e9ce25	releases/v6/逻辑综合中运算与选择逻辑互斥共享优化技术研究方案.txt

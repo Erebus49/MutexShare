@@ -8,7 +8,7 @@
 
 ## V6 离线交付
 
-[下载离线源码包](releases/v6/01-MutexShare-V5-Paired-Source.zip)
+[离线源码包](releases/v6/01-MutexShare-V5-Paired-Source.zip) · [逻辑综合中运算与选择逻辑互斥共享优化技术研究方案](releases/v6/逻辑综合中运算与选择逻辑互斥共享优化技术研究方案.txt)
 
 解压后进入 `MutexShare-V5/`，执行 `JOBS=4 bash build.sh` 和 `bash fetch-cases.sh`。包内含 17 个依赖、5,000 个公开电路及工艺库。Ubuntu 24.04 x86-64 需系统提供 `libtcl8.6`。
 
@@ -63,6 +63,7 @@ cp -R results/v5-paired "$work/"
 | [v5-quality](https://github.com/Erebus49/MutexShare/tree/v5-quality) | 量化取消内部基线的影响和最差裕量变化 | [实验记录](results/v5-quality/README.md) |
 | [v5-paired](https://github.com/Erebus49/MutexShare/tree/v5-paired) | 归档 10,000 对独立实测与逐例审计 | [实验记录](results/v5-paired/README.md) |
 | [v5](https://github.com/Erebus49/MutexShare/tree/v5) | 汇总精简结果清单和各版本复现入口 | [精简清单](results/v5-paired/SHA256SUMS.slim) |
+| [v6](https://github.com/Erebus49/MutexShare/tree/v6) | 打包离线构建环境、公开输入与研究方案 | [源码包和方案原文](releases/v6/) |
 
 历史由交付归档重建。各提交的作者时间和提交时间均取相应归档的文件修改时间，精确到秒。早期版本将相同的上游代码归并为一个源码包，并移除了文档中的本机绝对路径。
 
