@@ -4,7 +4,7 @@
 
 [华为 EDA 第五期第 3 题](https://www.chaspark.com/#/questions/1333114076334157824?sub=1333120801193652224) · [公开题库](https://github.com/tianchen5246/MutexShare-Case-Set/tree/6a75068034c4ce3b7b8b01d86b9361babff54ca2) · [Yosys 0.52](https://github.com/YosysHQ/yosys/tree/fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
 
-[技术报告 TXT](docs/MutexShare-V5-Technical-Report.txt) · [设计与实现](engine/DESIGN.md) · [构建说明](engine/README.md) · [全量结果](results/v5-paired/README.md) · [工作簿](results/v5-paired/MutexShare-V5.xlsx) · [逐例数据](results/v5-paired/pairs.csv)
+[汇报 PPT](docs/MutexShare_工作总结与技术汇报.pptx) · [技术报告 TXT](docs/MutexShare-V5-Technical-Report.txt) · [设计与实现](engine/DESIGN.md) · [构建说明](engine/README.md) · [全量结果](results/v5-paired/README.md) · [工作簿](results/v5-paired/MutexShare-V5.xlsx) · [逐例数据](results/v5-paired/pairs.csv)
 
 ## V6 离线交付
 
